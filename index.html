@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sushi Katsu – Cocina Japonesa & Sushi Delivery</title>
+  <meta name="description" content="Sushi Katsu – La mejor cocina japonesa en Don Torcuato y Muñiz. Delivery de sushi, rolls, combinados y platos calientes." />
+  <link rel="icon" type="image/x-icon" href="sushikatsu_img/logo.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --deep: #111111;
+      --card: #161616;
+      --border: #222222;
+      --red: #1e73be;
+      --red-light: #3a8cd1;
+      --gold: #ffffff;
+      --gold-light: #eaf4fb;
+      --celeste: #75aadb;
+      --celeste-light: #9cc4e8;
+      --white: #f5f0eb;
+      --muted: #7a7068;
+      --font-display: 'Shippori Mincho', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 40px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      transition: padding 0.3s;
+    }
+    nav.scrolled { padding: 4px 40px; }
+
+    /* Confeti mundialista, continuo, celeste y blanco */
+    .nav-confetti {
+      position: absolute; inset: 0; overflow: hidden;
+      pointer-events: none; z-index: 0;
+    }
+    .nav-confetti i {
+      position: absolute; top: -16px;
+      opacity: 0; border-radius: 1px;
+      animation-name: navConfettiFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    .nav-confetti i:nth-child(3n) { background: var(--celeste); }
+    .nav-confetti i:nth-child(3n+1) { background: var(--white); }
+    .nav-confetti i:nth-child(3n+2) { background: var(--celeste-light); }
+    @keyframes navConfettiFall {
+      0% { transform: translateY(-16px) rotate(0deg); opacity: 0; }
+      8% { opacity: 0.9; }
+      92% { opacity: 0.9; }
+      100% { transform: translateY(190px) rotate(340deg); opacity: 0; }
+    }
+
+    .nav-logo img {
+      height: 108px; width: auto;
+      filter: brightness(1.1);
+    }
+    .nav-logo { position: relative; z-index: 1; }
+
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+      position: relative; z-index: 1;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--red);
+      color: #fff !important;
+      padding: 10px 22px;
+      border-radius: 2px;
+      font-weight: 500 !important;
+      letter-spacing: 0.08em !important;
+    }
+    .nav-cta:hover { background: var(--red-light) !important; color: #fff !important; }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 8px 10px;
+      background: var(--black);
+      position: relative; z-index: 1;
+      border: 1px solid rgba(30,115,190,0.6);
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--red); border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      padding-top: 0;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 0 60px 0 80px;
+      max-width: 640px;
+      position: relative; z-index: 2;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--celeste-light); font-weight: 500; margin-bottom: 12px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block; width: 32px; height: 1px; background: var(--celeste);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 3.6vw, 3.6rem);
+      line-height: 1.05;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--red);
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: 15px; line-height: 1.6;
+      max-width: 420px;
+      font-weight: 300;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex; gap: 16px; flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      padding: 13px 30px;
+      font-family: var(--font-body);
+      font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+      border: none; cursor: pointer; text-decoration: none;
+      display: inline-block;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--red-light); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 12px 30px;
+      border: 1px solid rgba(245,240,235,0.25);
+      font-family: var(--font-body);
+      font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: border-color 0.25s, color 0.25s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    .hero-right {
+      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
+    }
+    .hero-right::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to right, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.6) 32%, rgba(10,10,10,0.15) 55%, transparent 70%);
+    }
+    .hero-right::after {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to top, var(--black) 0%, transparent 30%);
+    }
+    .hero-main-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      animation: heroZoom 12s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+    .hero-main-video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 60%;
+      display: block;
+      background: var(--black);
+      filter: brightness(0.72);
+    }
+
+    .hero-badges {
+      position: absolute; bottom: 28px; right: 40px; z-index: 3;
+      display: flex; gap: 12px;
+    }
+    .badge {
+      background: rgba(22,22,22,0.9);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      font-size: 12px; letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .badge strong { display: block; color: var(--white); font-size: 15px; font-family: var(--font-display); letter-spacing: 0.02em; }
+
+    /* ── STRIP ── */
+    .strip {
+      background: var(--red);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .strip-inner {
+      display: inline-flex; gap: 48px;
+      animation: marquee 24s linear infinite;
+    }
+    .strip span {
+      font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.85);
+      font-weight: 500;
+    }
+    .strip-dot { color: rgba(255,255,255,0.4); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 0; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+    .section-label {
+      font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--celeste-light); font-weight: 500; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-label::after { content: ''; display: block; width: 40px; height: 1px; background: var(--celeste); }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 700; line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    /* ── ABOUT ── */
+    #nosotros {
+      background: var(--deep);
+    }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .about-grid > * { min-width: 0; }
+    .about-images {
+      position: relative; height: 560px;
+      overflow: hidden;
+    }
+    .about-img-main {
+      position: absolute; top: 0; left: 0;
+      width: 68%; height: 78%;
+      object-fit: cover;
+    }
+    .about-img-accent {
+      position: absolute; bottom: 0; right: 0;
+      width: 52%; height: 52%;
+      object-fit: cover;
+      border: 4px solid var(--black);
+    }
+    .gold-box {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 90px; height: 90px;
+      border: 1px solid var(--gold);
+      opacity: 0.2; pointer-events: none;
+    }
+    .about-text p {
+      color: var(--muted); font-weight: 300; font-size: 16px; line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .about-divider { width: 48px; height: 2px; background: var(--red); margin: 28px 0; }
+
+    .about-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 40px;
+    }
+    .stat { text-align: center; padding: 20px; border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .stat-num {
+      font-family: var(--font-display); font-size: 2.4rem; color: var(--gold);
+      display: block;
+    }
+    .stat-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: block; }
+
+    /* ── GALLERY ── */
+    #galeria { background: var(--black); }
+
+    .gallery-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 40px; flex-wrap: wrap; gap: 20px;
+    }
+
+    .gallery-masonry {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap: 8px;
+    }
+
+    .gallery-item {
+      overflow: hidden; position: relative; cursor: pointer;
+    }
+    .gallery-item::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(30,115,190,0.0);
+      transition: background 0.3s;
+    }
+    .gallery-item:hover::after { background: rgba(30,115,190,0.25); }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; height: 460px; }
+    .gallery-item:nth-child(2) { height: 226px; }
+    .gallery-item:nth-child(3) { height: 226px; }
+    .gallery-item:nth-child(4) { height: 226px; }
+    .gallery-item:nth-child(5) { height: 226px; }
+    .gallery-item:nth-child(6) { grid-column: span 2; height: 300px; }
+    .gallery-item:nth-child(7) { height: 300px; }
+    .gallery-item:nth-child(8) { height: 300px; }
+
+    /* ── MENU ── */
+    #menu { background: var(--deep); }
+
+    .menu-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-bottom: 48px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 20px;
+      font-family: var(--font-body);
+      font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .tab-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+
+    .menu-note {
+      background: var(--card);
+      border-left: 3px solid var(--gold);
+      padding: 16px 20px;
+      margin-bottom: 36px;
+      font-size: 14px; color: var(--muted); line-height: 1.7;
+    }
+
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .menu-item {
+      background: var(--card);
+      padding: 22px 24px;
+      transition: background 0.2s;
+      position: relative;
+    }
+    .menu-item:hover { background: #1c1c1c; }
+    .menu-item-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 12px; margin-bottom: 6px;
+    }
+    .menu-item-name {
+      font-family: var(--font-display);
+      font-size: 17px; font-weight: 600; color: var(--white);
+    }
+    .menu-item-price {
+      font-size: 13px; color: var(--gold); white-space: nowrap;
+      font-weight: 500; letter-spacing: 0.03em;
+    }
+    .menu-item-desc {
+      font-size: 13px; color: var(--muted); line-height: 1.6;
+    }
+    .vg-badge {
+      display: inline-block;
+      background: rgba(80,160,80,0.15);
+      border: 1px solid rgba(80,160,80,0.3);
+      color: #6dbf6d; font-size: 10px; letter-spacing: 0.1em;
+      padding: 2px 7px; margin-right: 6px; vertical-align: middle;
+    }
+
+    /* Combinados especiales */
+    .combo-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 24px 28px;
+      transition: border-color 0.2s;
+    }
+    .combo-item:hover { border-color: rgba(255,255,255,0.4); }
+    .combo-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 12px;
+    }
+    .combo-name {
+      font-family: var(--font-display);
+      font-size: 20px; font-weight: 700; color: var(--white);
+      margin-bottom: 8px;
+    }
+    .combo-prices {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .price-chip {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 12px; font-size: 12px;
+      color: var(--gold-light);
+    }
+    .combo-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .combo-note {
+      margin-top: 24px; text-align: center;
+      font-size: 13px; color: var(--muted); font-style: italic;
+    }
+
+    /* ── LOCALES ── */
+    #locales { background: var(--black); padding: 100px 0; }
+
+    .locales-hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .local-hero {
+      position: relative; height: 600px; overflow: hidden; cursor: default;
+    }
+
+    .local-hero-bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+    .local-hero:hover .local-hero-bg { transform: scale(1.05); }
+
+    /* gradient overlay: dark at bottom, subtle top */
+    .local-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.92) 0%,
+        rgba(0,0,0,0.55) 45%,
+        rgba(0,0,0,0.18) 100%
+      );
+    }
+
+    /* top accent line */
+    .local-hero::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 3;
+      background: linear-gradient(to right, var(--red), var(--gold));
+    }
+
+    .local-hero-content {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+      padding: 36px 36px 36px;
+    }
+
+    .local-hero-tag {
+      display: inline-block;
+      font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.45);
+      padding: 4px 12px; margin-bottom: 14px;
+    }
+
+    .local-hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 2.5vw, 2.4rem);
+      font-weight: 700; color: var(--white);
+      margin-bottom: 6px; line-height: 1.1;
+    }
+
+    .local-hero-address {
+      font-size: 14px; color: rgba(245,240,235,0.65);
+      margin-bottom: 12px; line-height: 1.6;
+      display: flex; align-items: flex-start; gap: 7px;
+      padding-left: 0;
+      margin-left: 0;
+    }
+    .local-hero-address svg { flex-shrink: 0; margin-top: 2px; }
+
+    /* divider */
+    .local-hero-divider {
+      width: 100%; height: 1px;
+      background: rgba(255,255,255,0.12);
+      margin-bottom: 20px;
+    }
+
+    .local-hero-actions {
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+
+    .local-action-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px;
+      font-family: var(--font-body); font-size: 12px;
+      letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: all 0.22s;
+    }
+    .local-action-btn.solid {
+      background: var(--red); color: #fff;
+    }
+    .local-action-btn.solid:hover { background: var(--red-light); transform: translateY(-2px); }
+    .local-action-btn.ghost {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white);
+      backdrop-filter: blur(8px);
+    }
+    .local-action-btn.ghost:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
+    .local-action-btn.whatsapp {
+      background: rgba(37,211,102,0.15);
+      border: 1px solid rgba(37,211,102,0.35);
+      color: #4cd96e;
+      backdrop-filter: blur(8px);
+    }
+    .local-action-btn.whatsapp:hover { background: rgba(37,211,102,0.25); transform: translateY(-2px); }
+
+    .local-hero-hours {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 13px; color: rgba(245,240,235,0.55);
+      margin-bottom: 18px; line-height: 1.6;
+      padding-left: 0;
+    }
+    .local-hero-hours svg { flex-shrink: 0; margin-top: 2px; }
+
+    @media (max-width: 768px) {
+      .locales-hero-grid { grid-template-columns: 1fr; }
+      .local-hero { height: 520px; }
+    }
+    @media (max-width: 480px) {
+      .local-hero { height: 460px; }
+      .local-hero-content { padding: 24px 20px; }
+    }
+
+    /* ── PEDIDOS ── */
+    #pedidos {
+      background: var(--red);
+      padding: 80px 0;
+      position: relative; overflow: hidden;
+    }
+    #pedidos::before {
+      content: 'KATSU';
+      position: absolute; right: -30px; top: 50%; transform: translateY(-50%);
+      font-family: var(--font-display); font-size: 200px; font-weight: 800;
+      color: rgba(0,0,0,0.12); line-height: 1; pointer-events: none;
+      letter-spacing: -0.02em;
+    }
+    .pedidos-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 32px;
+    }
+    .pedidos-text h2 {
+      font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem);
+      color: #fff; font-weight: 700; margin-bottom: 12px;
+    }
+    .pedidos-text p { color: rgba(255,255,255,0.8); font-size: 17px; font-weight: 300; }
+
+    .pedidos-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-white {
+      background: #fff; color: var(--red);
+      padding: 16px 36px;
+      font-family: var(--font-body); font-size: 13px; letter-spacing: 0.1em;
+      text-transform: uppercase; font-weight: 600;
+      border: none; cursor: pointer; text-decoration: none; display: inline-block;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .btn-dark-outline {
+      background: transparent; color: #fff;
+      padding: 15px 36px;
+      border: 2px solid rgba(255,255,255,0.5);
+      font-family: var(--font-body); font-size: 13px; letter-spacing: 0.1em;
+      text-transform: uppercase; font-weight: 500;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn-dark-outline:hover { border-color: #fff; transform: translateY(-2px); }
+
+    /* ── SALSAS ── */
+    #salsas { background: var(--deep); padding: 60px 0; }
+    .salsas-inner { text-align: center; }
+    .salsas-inner h3 {
+      font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 8px;
+    }
+    .salsas-inner p { color: var(--muted); font-size: 14px; max-width: 760px; margin: 0 auto; line-height: 1.8; }
+
+    /* ── CONTACT ── */
+    #contacto { background: var(--black); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 80px; align-items: start;
+    }
+    .contact-info h3 {
+      font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 16px;
+    }
+    .contact-info p { color: var(--muted); line-height: 1.8; margin-bottom: 32px; font-weight: 300; }
+
+    .social-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .social-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border: 1px solid var(--border);
+      color: var(--muted); text-decoration: none; font-size: 13px; letter-spacing: 0.05em;
+      transition: all 0.2s;
+    }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .social-btn svg { flex-shrink: 0; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .form-group input, .form-group textarea {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--white); padding: 13px 16px;
+      font-family: var(--font-body); font-size: 15px;
+      outline: none; transition: border-color 0.2s;
+      resize: vertical;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { min-height: 120px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #070707;
+      border-top: 1px solid var(--border);
+      padding: 48px 0 32px;
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 24px;
+    }
+    .footer-logo img { height: 72px; filter: brightness(0.8); }
+    .footer-copy { color: var(--muted); font-size: 13px; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--white); }
+
+    /* ── APP ── */
+    #app { background: var(--black); padding: 100px 0; }
+    .app-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .app-text .section-label { margin-bottom: 16px; }
+    .app-text h2 { font-family: var(--font-display); font-size: clamp(2rem, 3.2vw, 3rem); font-weight: 700; line-height: 1.1; margin-bottom: 20px; }
+    .app-text p { color: var(--muted); font-size: 16px; line-height: 1.8; font-weight: 300; margin-bottom: 32px; }
+    .app-features { display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+    .app-feature {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 14px 18px;
+    }
+    .app-feature-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: rgba(30,115,190,0.12);
+      border: 1px solid rgba(30,115,190,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .app-feature-text { font-size: 14px; color: var(--white); font-weight: 400; }
+    .app-feature-text span { color: var(--muted); font-size: 12px; display: block; margin-top: 2px; }
+    .app-store-btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--white); color: var(--black);
+      padding: 14px 28px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .app-store-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.3); }
+    .app-store-btn svg { flex-shrink: 0; }
+    .app-store-btn-text { display: flex; flex-direction: column; }
+    .app-store-btn-text small { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #555; }
+    .app-store-btn-text strong { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .app-mockup {
+      position: relative;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .app-mockup-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .app-mockup-ring:nth-child(1) { width: 340px; height: 340px; }
+    .app-mockup-ring:nth-child(2) { width: 440px; height: 440px; border-color: rgba(255,255,255,0.07); }
+    .app-phone {
+      position: relative; z-index: 2;
+      width: 220px;
+      background: #0e0e0e;
+      border-radius: 36px;
+      border: 2px solid #2a2a2a;
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05);
+    }
+    .app-phone-notch {
+      background: #0e0e0e;
+      height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 2;
+    }
+    .app-phone-notch-bar {
+      width: 60px; height: 8px;
+      background: #1e1e1e; border-radius: 4px;
+    }
+    .app-phone-screen {
+      background: var(--deep);
+      min-height: 400px;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+    .app-screen-header {
+      background: var(--red);
+      padding: 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .app-screen-logo {
+      width: 32px; height: 32px; object-fit: contain;
+      border-radius: 6px; background: var(--black); padding: 3px;
+    }
+    .app-screen-header-text { color: #fff; font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+    .app-screen-header-sub { color: rgba(255,255,255,0.7); font-size: 10px; }
+    .app-screen-body { padding: 14px; flex: 1; }
+    .app-screen-banner {
+      background: var(--card); border-radius: 6px;
+      padding: 12px; margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .app-screen-banner-title { font-size: 10px; color: var(--gold); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+    .app-screen-banner-text { font-size: 12px; color: var(--white); font-weight: 600; }
+    .app-screen-cats { display: flex; gap: 6px; margin-bottom: 12px; }
+    .app-screen-cat {
+      background: var(--red); color: #fff;
+      font-size: 9px; padding: 4px 9px; border-radius: 20px; white-space: nowrap;
+    }
+    .app-screen-cat.inactive { background: var(--card); color: var(--muted); border: 1px solid var(--border); }
+    .app-screen-items { display: flex; flex-direction: column; gap: 8px; }
+    .app-screen-item {
+      background: var(--card); border-radius: 6px;
+      padding: 10px; display: flex; align-items: center; gap: 10px;
+      border: 1px solid var(--border);
+    }
+    .app-screen-item-img {
+      width: 38px; height: 38px; border-radius: 4px;
+      background: var(--border); object-fit: cover; flex-shrink: 0;
+    }
+    .app-screen-item-name { font-size: 10px; color: var(--white); font-weight: 600; margin-bottom: 2px; }
+    .app-screen-item-price { font-size: 10px; color: var(--gold); }
+    .app-phone-home {
+      background: #0e0e0e; height: 18px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .app-phone-home-bar { width: 50px; height: 4px; background: #333; border-radius: 2px; }
+
+    @media (max-width: 768px) {
+      .app-grid { grid-template-columns: 1fr; gap: 48px; text-align: center; }
+      .app-text .section-label { justify-content: center; }
+      .app-features { align-items: center; }
+      .app-feature { width: 100%; max-width: 380px; }
+      .app-store-btn { margin: 0 auto; }
+      .app-mockup { order: -1; }
+      .app-mockup-ring:nth-child(1) { width: 260px; height: 260px; }
+      .app-mockup-ring:nth-child(2) { width: 320px; height: 320px; }
+      .app-phone { width: 180px; }
+      .app-phone-screen { min-height: 330px; }
+    }
+
+  
+    .fade-in {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE MENU ── */
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: var(--black);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-display); font-size: 2rem; color: var(--white);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute; top: 24px; right: 32px;
+      background: none; border: none; color: var(--white); font-size: 32px;
+      cursor: pointer;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      /* Video de portada como fondo absoluto detrás del texto, no apilado debajo */
+      #hero {
+        grid-template-columns: 1fr;
+        min-height: 100vh;
+        padding-top: 0;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .hero-left { padding: 148px 60px 50px; position: relative; z-index: 2; width: 100%; }
+      .hero-right { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+      .hero-right::before { display: none; }
+      .hero-right::after {
+        content: '';
+        position: absolute; inset: 0; z-index: 1;
+        background: linear-gradient(to bottom, rgba(10,10,10,.45) 0%, rgba(10,10,10,.72) 60%, var(--black) 100%);
+      }
+      .hero-badges {
+        position: relative; left: auto; right: auto; bottom: auto; transform: none; z-index: 2;
+        display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+        padding: 0 24px 40px;
+      }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-images { height: 360px; }
+      .gallery-masonry { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:nth-child(1) { grid-column: span 1; grid-row: span 1; height: 260px; }
+      .gallery-item:nth-child(6) { grid-column: span 1; }
+      .gallery-item { height: 200px !important; }
+      .locales-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 6px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      /* Hero en móvil: ajustes de tamaño sobre la estructura ya definida arriba */
+      .hero-left { padding: 128px 24px 36px; align-items: center; text-align: center; }
+      .hero-badges { padding: 0 16px 32px; }
+      .hero-eyebrow {
+        justify-content: center;
+        margin-top: 16px;
+        margin-bottom: 20px;
+        display: block;
+        text-align: center;
+      }
+      .hero-eyebrow::before { display: none; }
+      .hero-subtitle { text-align: center; max-width: 100%; }
+      .hero-actions { justify-content: center; flex-direction: column; align-items: center; }
+      .hero-actions .btn-primary, .hero-actions .btn-outline { width: 100%; max-width: 320px; text-align: center; }
+      .badge { padding: 8px 14px; }
+      .badge strong { font-size: 14px; }
+
+      section { padding: 64px 0; }
+      .container { padding: 0 20px; }
+
+      /* Nosotros centrado */
+      .about-text { text-align: center; width: 100%; min-width: 0; overflow-wrap: break-word; }
+      .about-grid { width: 100%; }
+      .about-grid > * { min-width: 0; width: 100%; }
+      .section-label { justify-content: center; }
+      .about-divider { margin: 28px auto; }
+      .about-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .stat { padding: 14px 8px; }
+      .stat-num { font-size: 1.6rem; }
+      .stat-label { font-size: 9px; letter-spacing: 0.08em; }
+
+      /* Galería */
+      .gallery-header { flex-direction: column; align-items: center; text-align: center; }
+      .gallery-masonry { grid-template-columns: 1fr 1fr; gap: 4px; }
+
+      /* Menú CTA centrado */
+      #menu .container > div { grid-template-columns: 1fr !important; }
+      #menu .container > div > div:first-child { text-align: center; }
+      #menu .container > div > div:first-child .section-label { justify-content: center; }
+      #menu .container > div > div:first-child div[style*="background:var(--red)"] { margin: 24px auto; }
+      #menu .container > div > div:first-child .btn-primary { display: block; text-align: center; }
+
+      /* Pedidos centrado */
+      .pedidos-inner { flex-direction: column; align-items: center; text-align: center; }
+      .pedidos-actions { justify-content: center; }
+
+      /* Locales centrado */
+      .local-hero-content { padding: 24px 20px; text-align: left; }
+      .local-hero-actions { justify-content: flex-start; flex-wrap: wrap; }
+      .local-hero-address, .local-hero-hours { justify-content: flex-start; }
+
+      /* Contacto centrado */
+      .contact-info { text-align: center; }
+      .contact-info .section-label { justify-content: center; }
+      .social-links { justify-content: center; }
+      .form-row { grid-template-columns: 1fr; }
+
+      /* Reservas en mobile: columna única */
+      #reservas .container > div { grid-template-columns: 1fr !important; gap: 40px; }
+      #reservas .container > div > div { min-width: 0; width: 100%; box-sizing: border-box; }
+      #reservas .section-label { justify-content: center; }
+      #reservas .section-title { text-align: center; }
+      #reservas .fade-in:first-child { text-align: center; }
+      #reservas .fade-in:first-child p { text-align: center; width: 100%; }
+      #reservas .fade-in:first-child > div[style*="width:48px"] { margin-left: auto; margin-right: auto; }
+      #reservas .fade-in:first-child > div[style*="margin-top:32px"] { width: 100%; }
+      #reservas .fade-in:first-child > div[style*="margin-top:32px"] > div { text-align: center; justify-content: center; flex-direction: column; align-items: center; }
+
+      /* Footer */
+      .footer-inner { flex-direction: column; align-items: center; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: 2.2rem; }
+      .gallery-masonry { grid-template-columns: 1fr; }
+      .gallery-item { height: 220px !important; }
+      .about-stats { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .menu-tabs { gap: 4px; }
+      .tab-btn { padding: 8px 12px; font-size: 11px; }
+      .hero-badges { gap: 6px; }
+      .badge { padding: 7px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-confetti" aria-hidden="true">
+      <i style="left:63.0%; width:6px; height:10px; animation-duration:2.46s; animation-delay:-3.26s;"></i>
+      <i style="left:10.9%; width:8px; height:13px; animation-duration:4.18s; animation-delay:-2.05s;"></i>
+      <i style="left:10.1%; width:6px; height:12px; animation-duration:2.96s; animation-delay:-1.79s;"></i>
+      <i style="left:69.0%; width:7px; height:15px; animation-duration:3.41s; animation-delay:-2.48s;"></i>
+      <i style="left:1.6%; width:7px; height:12px; animation-duration:4.33s; animation-delay:-1.36s;"></i>
+      <i style="left:21.9%; width:8px; height:13px; animation-duration:4.23s; animation-delay:-4.04s;"></i>
+      <i style="left:83.2%; width:8px; height:15px; animation-duration:3.85s; animation-delay:-0.87s;"></i>
+      <i style="left:95.4%; width:7px; height:14px; animation-duration:3.31s; animation-delay:-2.02s;"></i>
+      <i style="left:69.3%; width:7px; height:15px; animation-duration:2.51s; animation-delay:-3.47s;"></i>
+      <i style="left:84.0%; width:8px; height:16px; animation-duration:4.48s; animation-delay:-2.79s;"></i>
+      <i style="left:36.4%; width:7px; height:14px; animation-duration:3.29s; animation-delay:-3.56s;"></i>
+      <i style="left:67.3%; width:6px; height:10px; animation-duration:2.57s; animation-delay:-1.64s;"></i>
+      <i style="left:37.8%; width:6px; height:12px; animation-duration:4.77s; animation-delay:-1.62s;"></i>
+      <i style="left:82.8%; width:5px; height:10px; animation-duration:4.26s; animation-delay:-3.47s;"></i>
+      <i style="left:39.9%; width:7px; height:12px; animation-duration:2.56s; animation-delay:-0.39s;"></i>
+      <i style="left:49.4%; width:6px; height:11px; animation-duration:4.52s; animation-delay:-1.61s;"></i>
+      <i style="left:24.9%; width:8px; height:17px; animation-duration:3.75s; animation-delay:-3.32s;"></i>
+      <i style="left:39.7%; width:8px; height:13px; animation-duration:2.93s; animation-delay:-0.01s;"></i>
+      <i style="left:5.6%; width:8px; height:16px; animation-duration:2.66s; animation-delay:-1.68s;"></i>
+      <i style="left:38.3%; width:7px; height:15px; animation-duration:3.83s; animation-delay:-2.39s;"></i>
+      <i style="left:84.5%; width:7px; height:14px; animation-duration:2.43s; animation-delay:-1.26s;"></i>
+      <i style="left:34.0%; width:5px; height:11px; animation-duration:3.1s; animation-delay:-3.79s;"></i>
+      <i style="left:86.0%; width:6px; height:11px; animation-duration:3.03s; animation-delay:-2.25s;"></i>
+      <i style="left:11.3%; width:6px; height:10px; animation-duration:3.9s; animation-delay:-0.71s;"></i>
+      <i style="left:75.0%; width:5px; height:10px; animation-duration:3.69s; animation-delay:-1.0s;"></i>
+      <i style="left:48.4%; width:7px; height:12px; animation-duration:2.67s; animation-delay:-2.87s;"></i>
+  </div>
+  <a href="#" class="nav-logo"><img src="sushikatsu_img/logocuadrado1.webp" alt="Sushi Katsu" /></a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="menu.html">Menú</a></li>
+    <li><a href="#locales">Locales</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#reservas" style="color:var(--gold) !important;">Reservas</a></li>
+    <li><a href="#" class="nav-cta" onclick="openPedirModal(); return false;">Pedir ahora</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Cerrar">×</button>
+  <a href="#nosotros" onclick="closeMobile()">Nosotros</a>
+  <a href="#galeria" onclick="closeMobile()">Galería</a>
+  <a href="menu.html" onclick="closeMobile()">Menú</a>
+  <a href="#locales" onclick="closeMobile()">Locales</a>
+  <a href="#contacto" onclick="closeMobile()">Contacto</a>
+  <a href="#reservas" onclick="closeMobile()" style="color:var(--gold)">Reservas</a>
+</div>
+
+<!-- HERO -->
+<section id="inicio" style="padding:0;">
+  <div id="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Cocina Japonesa &amp; Sushi Delivery</div>
+      <h1 class="hero-title">
+        Así es<br/>
+        <em>como lo hacemos</em>
+      </h1>
+      <p class="hero-subtitle">
+        Rolls artesanales, sashimis frescos y sabores únicos que fusionan la tradición japonesa con el espíritu argentino. Don Torcuato y Muñiz.
+      </p>
+      <div class="hero-actions">
+        <a href="menu.html" class="btn-primary">Ver menú y pedir online</a>
+        <a href="#reservas" class="btn-outline">Hacer una reserva</a>
+        <a href="https://play.google.com/store/apps/details?id=com.masdelivery.sushikatsu" target="_blank" class="btn-outline">Descargar la App</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <video class="hero-main-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="https://res.cloudinary.com/denmoqync/video/upload/q_auto:best,f_auto,e_sharpen:60/2_venkvk.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="hero-badges">
+      <div class="badge"><strong>5263-7434</strong><span>Llamanos ahora</span></div>
+      <div class="badge"><strong>Delivery</strong><span>a domicilio</span></div>
+      <div class="badge"><strong>100%</strong><span>Artesanal</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-inner">
+    <span>SUSHI FRESCO</span><span class="strip-dot">✦</span>
+    <span>ROLLS ARTESANALES</span><span class="strip-dot">✦</span>
+    <span>DON TORCUATO</span><span class="strip-dot">✦</span>
+    <span>MUÑIZ</span><span class="strip-dot">✦</span>
+    <span>DELIVERY</span><span class="strip-dot">✦</span>
+    <span>COCINA JAPONESA</span><span class="strip-dot">✦</span>
+    <span>SUSHI FRESCO</span><span class="strip-dot">✦</span>
+    <span>ROLLS ARTESANALES</span><span class="strip-dot">✦</span>
+    <span>DON TORCUATO</span><span class="strip-dot">✦</span>
+    <span>MUÑIZ</span><span class="strip-dot">✦</span>
+    <span>DELIVERY</span><span class="strip-dot">✦</span>
+    <span>COCINA JAPONESA</span><span class="strip-dot">✦</span>
+  </div>
+</div>
+
+<!-- LOCALES -->
+<section id="locales" style="padding:0; background:var(--black);">
+  <div class="locales-hero-grid">
+
+    <!-- DON TORCUATO -->
+    <div class="local-hero">
+      <img class="local-hero-bg" src="sushikatsu_img/local_dontorcuato.webp" alt="Local Don Torcuato" />
+      <div class="local-hero-overlay"></div>
+      <div class="local-hero-content">
+        <span class="local-hero-tag">Dónde estamos</span>
+        <div class="local-hero-name">Don Torcuato</div>
+        <div class="local-hero-hours">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Lunes: 18:00–00:30 hs. · Martes a domingo: 11:00–15:00 hs. y 19:30–24:00 hs.
+        </div>
+        <div class="local-hero-divider"></div>
+        <div class="local-hero-actions">
+          <a href="tel:+5491150423370" class="local-action-btn solid">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+            +54 9 11 5042-3370
+          </a>
+          <a href="https://wa.me/5491150423370?text=Hola%20Sushi%20Katsu%20Don%20Torcuato!" target="_blank" class="local-action-btn whatsapp">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+          <a href="https://maps.app.goo.gl/CeNbA53XdXCr6qTU9" target="_blank" class="local-action-btn ghost">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Ubicación Don Torcuato/Tigre
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAN MIGUEL -->
+    <div class="local-hero">
+      <img class="local-hero-bg" src="sushikatsu_img/local_sanmiguel.webp" alt="Local San Miguel" />
+      <div class="local-hero-overlay"></div>
+      <div class="local-hero-content">
+        <span class="local-hero-tag">Dónde estamos</span>
+        <div class="local-hero-name">San Miguel</div>
+        <div class="local-hero-hours">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Lunes: 18:00–00:30 hs. · Martes a domingo: 11:00–15:00 hs. y 19:30–24:00 hs.
+        </div>
+        <div class="local-hero-divider"></div>
+        <div class="local-hero-actions">
+          <a href="tel:+5491135690116" class="local-action-btn solid">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+            +54 9 11 3569-0116
+          </a>
+          <a href="https://wa.me/5491135690116?text=Hola%20Sushi%20Katsu%20San%20Miguel!" target="_blank" class="local-action-btn whatsapp">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+          <a href="https://maps.app.goo.gl/SzRkJFUZzAMjmihy5" target="_blank" class="local-action-btn ghost">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Ubicación Muñis/San Miguel
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-images fade-in">
+        <img class="about-img-main" src="sushikatsu_img/3.webp" alt="Interior Sushi Katsu" />
+        <img class="about-img-accent" src="sushikatsu_img/7.webp" alt="Plato de sushi" />
+        <div class="gold-box"></div>
+      </div>
+      <div class="about-text fade-in">
+        <div class="section-label">Nuestra historia</div>
+        <h2 class="section-title">Pasión japonesa,<br/>corazón argentino</h2>
+        <div class="about-divider"></div>
+        <p>
+          En Sushi Katsu llevamos años preparando con dedicación cada roll, cada niguiri y cada plato caliente. Usamos ingredientes frescos seleccionados a diario para garantizar que cada bocado sea una experiencia única.
+        </p>
+        <p>
+          Desde <strong style="color:var(--gold);">2008</strong>, nacimos en Don Torcuato y crecimos hasta abrir nuestro segundo local en Muñiz, San Miguel. Hoy somos el lugar de referencia para los amantes de la cocina japonesa en el norte del Gran Buenos Aires.
+        </p>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-num">2008</span>
+            <span class="stat-label">Desde</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">+60</span>
+            <span class="stat-label">Variedades</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">★4.8</span>
+            <span class="stat-label">Clientes felices</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<section id="app">
+  <div class="container">
+    <div class="app-grid fade-in">
+
+      <div class="app-text">
+        <div class="section-label">Descargá la app</div>
+        <h2 class="section-title">Pedí desde tu<br/>celular, donde estés</h2>
+        <div style="width:48px; height:2px; background:var(--red); margin:24px 0;"></div>
+        <p style="color:var(--muted); font-size:16px; line-height:1.8; font-weight:300; margin-bottom:16px;">
+          Con la app de Sushi Katsu tenés el menú completo en la palma de tu mano. Hacé tu pedido en segundos, elegí tu local, seguí tu delivery y pagá de forma fácil y segura.
+        </p>
+        <div class="app-features">
+          <div class="app-feature">
+            <div class="app-feature-icon">🍣</div>
+            <div class="app-feature-text">Menú completo siempre actualizado
+              <span>Combinados, rolls, niguiris y más</span>
+            </div>
+          </div>
+          <div class="app-feature">
+            <div class="app-feature-icon">📍</div>
+            <div class="app-feature-text">Elegí tu sucursal favorita
+              <span>Don Torcuato o San Miguel</span>
+            </div>
+          </div>
+          <div class="app-feature">
+            <div class="app-feature-icon">⚡</div>
+            <div class="app-feature-text">Delivery y retiro en el local
+              <span>Pedí en segundos, sin llamadas</span>
+            </div>
+          </div>
+        </div>
+        <a href="https://play.google.com/store/apps/details?id=com.masdelivery.sushikatsu&pcampaignid=web_share" target="_blank" class="app-store-btn">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2.07 2.07 0 01-.92-.22 2.14 2.14 0 01-1.26-2V2.46A2.14 2.14 0 012.26.44a2.09 2.09 0 012.1.14l14.94 9.56-2.89 2.89zM2 21.3v.2a.14.14 0 00.07.12l11.06-11.06-2.84-2.83zm17.34-9.38l-2.2-1.41-3.07 3.07 3.07 3.07 2.2-1.41a2.09 2.09 0 000-3.32zM2.07 2.5l11.02 11.01 2.84-2.83L4.17 2.37a.14.14 0 00-.1 0 .15.15 0 00-.07.13z"/></svg>
+          <div class="app-store-btn-text">
+            <small>Disponible en</small>
+            <strong>Google Play</strong>
+          </div>
+        </a>
+      </div>
+
+      <div class="app-mockup">
+        <div class="app-mockup-ring"></div>
+        <div class="app-mockup-ring"></div>
+        <div class="app-phone">
+          <div class="app-phone-notch"><div class="app-phone-notch-bar"></div></div>
+          <img src="sushikatsu_img/app.webp" alt="App Sushi Katsu" style="width:100%; display:block; object-fit:cover;" />
+          <div class="app-phone-home"><div class="app-phone-home-bar"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="container">
+    <div class="gallery-header fade-in">
+      <div>
+        <div class="section-label">Nuestro espacio</div>
+        <h2 class="section-title">Galería</h2>
+      </div>
+      <a href="https://www.instagram.com/sushikatsu.ok/" target="_blank" class="btn-outline" style="font-size:12px; padding:11px 24px;">
+        Ver Instagram →
+      </a>
+    </div>
+    <div class="gallery-masonry fade-in">
+      <div class="gallery-item"><img src="sushikatsu_img/1.webp" alt="Sushi Katsu" /></div>
+      <div class="gallery-item"><img src="sushikatsu_img/2.webp" alt="Sushi Katsu" /></div>
+      <div class="gallery-item"><img src="sushikatsu_img/4.webp" alt="Sushi Katsu" /></div>
+      <div class="gallery-item"><img src="sushikatsu_img/5.webp" alt="Sushi Katsu" /></div>
+      <div class="gallery-item"><img src="sushikatsu_img/6.webp" alt="Sushi Katsu" /></div>
+      <div class="gallery-item"><img src="sushikatsu_img/8.webp" alt="Sushi Katsu" /></div>
+      <div class="gallery-item"><img src="sushikatsu_img/9.webp" alt="Sushi Katsu" /></div>
+      <div class="gallery-item"><img src="sushikatsu_img/10.webp" alt="Sushi Katsu" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENÚ CTA -->
+<section id="menu" style="background:var(--deep); padding:100px 0;">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;" class="fade-in">
+      <div>
+        <div class="section-label">Lo que hacemos</div>
+        <h2 class="section-title">Nuestro menú</h2>
+        <div style="width:48px; height:2px; background:var(--red); margin:24px 0;"></div>
+        <p style="color:var(--muted); font-size:16px; line-height:1.8; font-weight:300; margin-bottom:16px;">
+          Combinados, rolls tradicionales y especiales, niguiris, sashimis, temakis, geishas y platos calientes. Todo preparado con ingredientes frescos seleccionados a diario.
+        </p>
+        <p style="color:var(--muted); font-size:16px; line-height:1.8; font-weight:300; margin-bottom:36px;">
+          Salsas: Wacamole · Tamarindo · Buenos Aires · Teriyaki · Miel y mostaza · Ostras. Extras: soja, jengibre agridulce, wasabi.
+        </p>
+        <a href="menu.html" class="btn-primary" style="display:inline-block;">Ver menú y pedir online →</a>
+      </div>
+      <div style="position:relative; height:420px; overflow:hidden;">
+        <img src="sushikatsu_img/roll.webp" alt="Menú Sushi Katsu" style="width:100%; height:100%; object-fit:cover;" />
+        <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(17,17,17,0.5) 0%, transparent 60%);"></div>
+        <div style="position:absolute; bottom:24px; left:24px; background:rgba(22,22,22,0.9); border:1px solid rgba(255,255,255,0.3); padding:14px 20px;">
+          <span style="font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold);">+60 variedades</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEDIDOS -->
+<section id="pedidos">
+  <div class="container">
+    <div class="pedidos-inner">
+      <div class="pedidos-text fade-in">
+        <h2>¿Listo para pedir?</h2>
+        <p>Hacemos delivery a domicilio. ¡Llamanos o escribinos por WhatsApp!</p>
+      </div>
+      <div class="pedidos-actions fade-in">
+        <button class="btn-white" onclick="openLlamarModal()" type="button">📞 Llamanos</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVAS -->
+<section id="reservas" style="background:var(--deep);">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;">
+      <div class="fade-in">
+        <div class="section-label">Reservas</div>
+        <h2 class="section-title">Reservá tu<br/><span style="color:var(--gold);">mesa</span></h2>
+        <div style="width:48px; height:2px; background:var(--red); margin:24px 0;"></div>
+        <p style="color:var(--muted); font-weight:300; font-size:16px; line-height:1.8; margin-bottom:20px;">
+          Para grupos, eventos o simplemente para asegurarte tu lugar, hacé tu reserva con anticipación. Con más de <strong style="color:var(--white);">15 años</strong> recibiéndote desde 2008, sabemos cómo hacer tu visita especial.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:14px; margin-top:32px;">
+          <div style="display:flex; align-items:center; gap:14px; padding:16px 20px; background:var(--card); border:1px solid var(--border);">
+            <span style="font-size:22px;">🗓️</span>
+            <div>
+              <div style="font-size:13px; font-weight:600; letter-spacing:0.05em;">Reserva anticipada</div>
+              <div style="font-size:12px; color:var(--muted); margin-top:2px;">Recomendamos reservar con al menos 2 horas de anticipación</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px; padding:16px 20px; background:var(--card); border:1px solid var(--border);">
+            <span style="font-size:22px;">👥</span>
+            <div>
+              <div style="font-size:13px; font-weight:600; letter-spacing:0.05em;">Grupos y eventos</div>
+              <div style="font-size:12px; color:var(--muted); margin-top:2px;">Ideal para cumpleaños, reuniones y salidas grupales</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in" style="background:var(--card); border:1px solid var(--border); padding:40px 36px;">
+        <div style="font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); margin-bottom:20px;">Hacé tu reserva</div>
+        <div style="display:flex; flex-direction:column; gap:14px; margin-bottom:20px;">
+          <div>
+            <label style="display:block; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;">Nombre *</label>
+            <input type="text" id="resNombre" placeholder="Tu nombre completo" style="width:100%; background:var(--deep); border:1px solid var(--border); color:var(--white); padding:12px 16px; font-family:var(--font-body); font-size:14px; outline:none; transition:border-color 0.2s;" onfocus="this.style.borderColor='rgba(255,255,255,0.5)'" onblur="this.style.borderColor='var(--border)'" />
+          </div>
+          <div>
+            <label style="display:block; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;">Teléfono *</label>
+            <input type="tel" id="resPhone" placeholder="Ej: 11 1234-5678" style="width:100%; background:var(--deep); border:1px solid var(--border); color:var(--white); padding:12px 16px; font-family:var(--font-body); font-size:14px; outline:none; transition:border-color 0.2s;" onfocus="this.style.borderColor='rgba(255,255,255,0.5)'" onblur="this.style.borderColor='var(--border)'" />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div>
+              <label style="display:block; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;">Fecha *</label>
+              <input type="date" id="resFecha" style="width:100%; background:var(--deep); border:1px solid var(--border); color:var(--white); padding:12px 16px; font-family:var(--font-body); font-size:14px; outline:none; transition:border-color 0.2s; color-scheme:dark;" onfocus="this.style.borderColor='rgba(255,255,255,0.5)'" onblur="this.style.borderColor='var(--border)'" />
+            </div>
+            <div>
+              <label style="display:block; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;">Hora *</label>
+              <input type="time" id="resHora" style="width:100%; background:var(--deep); border:1px solid var(--border); color:var(--white); padding:12px 16px; font-family:var(--font-body); font-size:14px; outline:none; transition:border-color 0.2s; color-scheme:dark;" onfocus="this.style.borderColor='rgba(255,255,255,0.5)'" onblur="this.style.borderColor='var(--border)'" />
+            </div>
+          </div>
+          <div>
+            <label style="display:block; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;">Cantidad de personas *</label>
+            <select id="resPersonas" style="width:100%; background:var(--deep); border:1px solid var(--border); color:var(--white); padding:12px 16px; font-family:var(--font-body); font-size:14px; outline:none; transition:border-color 0.2s; appearance:none;" onfocus="this.style.borderColor='rgba(255,255,255,0.5)'" onblur="this.style.borderColor='var(--border)'">
+              <option value="">Seleccioná...</option>
+              <option value="1-2">1–2 personas</option>
+              <option value="3-4">3–4 personas</option>
+              <option value="5-6">5–6 personas</option>
+              <option value="7-8">7–8 personas</option>
+              <option value="9+">9 o más personas</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;">Local *</label>
+            <select id="resLocal" style="width:100%; background:var(--deep); border:1px solid var(--border); color:var(--white); padding:12px 16px; font-family:var(--font-body); font-size:14px; outline:none; transition:border-color 0.2s; appearance:none;" onfocus="this.style.borderColor='rgba(255,255,255,0.5)'" onblur="this.style.borderColor='var(--border)'">
+              <option value="">Elegí el local...</option>
+              <option value="don-torcuato">Don Torcuato</option>
+              <option value="san-miguel">San Miguel</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;">Aclaraciones</label>
+            <textarea id="resNota" placeholder="Ocasión especial, alergias, preferencias..." style="width:100%; background:var(--deep); border:1px solid var(--border); color:var(--white); padding:12px 16px; font-family:var(--font-body); font-size:14px; outline:none; transition:border-color 0.2s; resize:vertical; min-height:80px; line-height:1.6;" onfocus="this.style.borderColor='rgba(255,255,255,0.5)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+          </div>
+        </div>
+        <button onclick="enviarReservaWA()" style="width:100%; background:var(--gold); color:var(--black); border:none; padding:16px; font-family:var(--font-body); font-size:13px; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; transition:background 0.2s, transform 0.15s;" onmouseover="this.style.background='var(--gold-light)'; this.style.transform='translateY(-1px)'" onmouseout="this.style.background='var(--gold)'; this.style.transform=''">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Confirmar reserva por WhatsApp
+        </button>
+        <p id="res-success" style="display:none; color:var(--gold); font-size:13px; margin-top:10px; text-align:center;">✓ ¡Reserva enviada! Te confirmamos a la brevedad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <div class="section-label">Escribinos</div>
+        <h3>¿Tenés alguna consulta?</h3>
+        <p>
+          Estamos siempre disponibles para responder tus preguntas sobre el menú, horarios, pedidos especiales o reservas para grupos. ¡No dudes en contactarnos!
+        </p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/sushikatsu.ok/" target="_blank" class="social-btn">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            Instagram
+          </a>
+          <a href="https://www.facebook.com/KatsuDonTorcuato/" target="_blank" class="social-btn">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </a>
+          <button type="button" onclick="openWaModal()" class="social-btn" style="background:none;border:1px solid var(--border);cursor:pointer;font-family:var(--font-body);color:var(--muted);">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </button>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" />
+            </div>
+            <div class="form-group">
+              <label for="email">Correo</label>
+              <input type="email" id="email" name="email" placeholder="tu@email.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="asunto">Asunto</label>
+            <input type="text" id="asunto" name="asunto" placeholder="¿En qué podemos ayudarte?" />
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Escribí tu consulta aquí..."></textarea>
+          </div>
+          <button class="btn-primary" type="button" onclick="openLocalModal()">Enviar mensaje</button>
+          <p id="form-success" style="display:none; color:var(--gold); font-size:14px; margin-top:8px;">¡Mensaje enviado! Te responderemos a la brevedad.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="sushikatsu_img/logocuadrado1.webp" alt="Sushi Katsu" />
+      </div>
+      <p class="footer-copy">© 2025 Sushi Katsu. Todos los derechos reservados. <span style="font-size:12px; opacity:0.6;">Desde 2008.</span></p>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/sushikatsu.ok/" target="_blank">Instagram</a>
+        <a href="https://www.facebook.com/KatsuDonTorcuato/" target="_blank">Facebook</a>
+        <a href="https://wa.me/5491150423370" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- PEDIR MODAL -->
+<div id="pedirModal" style="display:none; position:fixed; inset:0; z-index:300; background:rgba(0,0,0,0.75); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:20px;">
+  <div style="background:var(--deep); border:1px solid var(--border); max-width:480px; width:100%; padding:40px 36px; position:relative;">
+    <button onclick="closePedirModal()" style="position:absolute; top:16px; right:20px; background:none; border:none; color:var(--muted); font-size:24px; cursor:pointer; line-height:1;">×</button>
+    <div style="font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold); margin-bottom:14px;">Hacé tu pedido</div>
+    <h3 style="font-family:var(--font-display); font-size:1.8rem; font-weight:700; margin-bottom:8px; line-height:1.1;">¿Cómo querés pedir?</h3>
+    <p style="color:var(--muted); font-size:14px; margin-bottom:32px; line-height:1.7;">Elegí tu forma favorita para hacer tu pedido.</p>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <a href="menu.html" style="display:flex; align-items:center; gap:16px; background:var(--red); color:#fff; padding:18px 22px; text-decoration:none; transition:background 0.2s;" onmouseover="this.style.background='var(--red-light)'" onmouseout="this.style.background='var(--red)'">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+        <div>
+          <div style="font-size:13px; letter-spacing:0.08em; text-transform:uppercase; font-weight:600;">Pedir desde el menú online</div>
+          <div style="font-size:12px; opacity:0.8; margin-top:2px; font-weight:300;">Seleccioná tus platos y enviamos el pedido por WhatsApp</div>
+        </div>
+        <svg style="margin-left:auto; flex-shrink:0;" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=com.masdelivery.sushikatsu" target="_blank" style="display:flex; align-items:center; gap:16px; background:var(--card); border:1px solid var(--border); color:var(--white); padding:18px 22px; text-decoration:none; transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(255,255,255,0.5)'" onmouseout="this.style.borderColor='var(--border)'">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="color:var(--gold); flex-shrink:0;"><path d="M3.18 23.76a2.07 2.07 0 01-.92-.22 2.14 2.14 0 01-1.26-2V2.46A2.14 2.14 0 012.26.44a2.09 2.09 0 012.1.14l14.94 9.56-2.89 2.89zM2 21.3v.2a.14.14 0 00.07.12l11.06-11.06-2.84-2.83zm17.34-9.38l-2.2-1.41-3.07 3.07 3.07 3.07 2.2-1.41a2.09 2.09 0 000-3.32zM2.07 2.5l11.02 11.01 2.84-2.83L4.17 2.37a.14.14 0 00-.1 0 .15.15 0 00-.07.13z"/></svg>
+        <div>
+          <div style="font-size:13px; letter-spacing:0.08em; text-transform:uppercase; font-weight:600;">Descargar la app</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px; font-weight:300;">Disponible en Google Play · Pedidos rápidos y fáciles</div>
+        </div>
+        <svg style="margin-left:auto; flex-shrink:0; color:var(--muted);" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="https://wa.me/5491150423370" target="_blank" style="display:flex; align-items:center; gap:16px; background:rgba(37,211,102,0.08); border:1px solid rgba(37,211,102,0.25); color:#4cd96e; padding:18px 22px; text-decoration:none; transition:background 0.2s;" onmouseover="this.style.background='rgba(37,211,102,0.14)'" onmouseout="this.style.background='rgba(37,211,102,0.08)'">
+        <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <div>
+          <div style="font-size:13px; letter-spacing:0.08em; text-transform:uppercase; font-weight:600;">WhatsApp directo</div>
+          <div style="font-size:12px; opacity:0.75; margin-top:2px; font-weight:300;">Escribinos y te respondemos enseguida</div>
+        </div>
+        <svg style="margin-left:auto; flex-shrink:0;" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL LLAMAR -->
+<div id="llamarModal" style="display:none; position:fixed; inset:0; z-index:400; background:rgba(0,0,0,0.8); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:20px;">
+  <div style="background:var(--deep); border:1px solid var(--border); max-width:420px; width:100%; padding:36px 32px; position:relative;">
+    <button onclick="document.getElementById('llamarModal').style.display='none'; document.body.style.overflow='';" style="position:absolute;top:14px;right:18px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer;line-height:1;">×</button>
+    <div style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Elegí tu local</div>
+    <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-bottom:24px;line-height:1.2;">¿A cuál local querés llamar?</h3>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <a href="tel:+5491150423370" style="display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);color:var(--white);padding:16px 20px;text-decoration:none;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+        <div>
+          <div style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;">Don Torcuato</div>
+          <div style="font-size:13px;color:var(--gold);margin-top:2px;">+54 9 11 5042-3370</div>
+        </div>
+      </a>
+      <a href="tel:+5491135690116" style="display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);color:var(--white);padding:16px 20px;text-decoration:none;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+        <div>
+          <div style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;">San Miguel</div>
+          <div style="font-size:13px;color:var(--gold);margin-top:2px;">+54 9 11 3569-0116</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL WHATSAPP LOCAL -->
+<div id="waModal" style="display:none; position:fixed; inset:0; z-index:400; background:rgba(0,0,0,0.8); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:20px;">
+  <div style="background:var(--deep); border:1px solid var(--border); max-width:420px; width:100%; padding:36px 32px; position:relative;">
+    <button onclick="document.getElementById('waModal').style.display='none'; document.body.style.overflow='';" style="position:absolute;top:14px;right:18px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer;line-height:1;">×</button>
+    <div style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Elegí tu local</div>
+    <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-bottom:24px;line-height:1.2;">¿A cuál local querés escribir?</h3>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <a href="https://wa.me/5491150423370" target="_blank" style="display:flex;align-items:center;gap:14px;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.25);color:#4cd96e;padding:16px 20px;text-decoration:none;transition:background 0.2s;" onmouseover="this.style.background='rgba(37,211,102,0.18)'" onmouseout="this.style.background='rgba(37,211,102,0.08)'">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <div>
+          <div style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;">Don Torcuato</div>
+          <div style="font-size:12px;opacity:0.8;margin-top:2px;font-weight:300;">+54 9 11 5042-3370</div>
+        </div>
+      </a>
+      <a href="https://wa.me/5491135690116" target="_blank" style="display:flex;align-items:center;gap:14px;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.25);color:#4cd96e;padding:16px 20px;text-decoration:none;transition:background 0.2s;" onmouseover="this.style.background='rgba(37,211,102,0.18)'" onmouseout="this.style.background='rgba(37,211,102,0.08)'">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <div>
+          <div style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;">San Miguel</div>
+          <div style="font-size:12px;opacity:0.8;margin-top:2px;font-weight:300;">+54 9 11 3569-0116</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL LOCAL FORMULARIO -->
+<div id="localModal" style="display:none; position:fixed; inset:0; z-index:400; background:rgba(0,0,0,0.8); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:20px;">
+  <div style="background:var(--deep); border:1px solid var(--border); max-width:420px; width:100%; padding:36px 32px; position:relative;">
+    <button onclick="document.getElementById('localModal').style.display='none'; document.body.style.overflow='';" style="position:absolute;top:14px;right:18px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer;line-height:1;">×</button>
+    <div style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Enviá tu consulta</div>
+    <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-bottom:8px;line-height:1.2;">¿A cuál local querés enviarle el mensaje?</h3>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:24px;">Te vamos a redirigir a WhatsApp con tu mensaje listo.</p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <button onclick="sendFormWA('5491150423370','Don Torcuato')" style="display:flex;align-items:center;gap:14px;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.25);color:#4cd96e;padding:16px 20px;cursor:pointer;transition:background 0.2s;font-family:var(--font-body);width:100%;text-align:left;" onmouseover="this.style.background='rgba(37,211,102,0.18)'" onmouseout="this.style.background='rgba(37,211,102,0.08)'">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <div>
+          <div style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;">Don Torcuato</div>
+          <div style="font-size:12px;opacity:0.8;margin-top:2px;font-weight:300;">+54 9 11 5042-3370</div>
+        </div>
+      </button>
+      <button onclick="sendFormWA('5491135690116','San Miguel')" style="display:flex;align-items:center;gap:14px;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.25);color:#4cd96e;padding:16px 20px;cursor:pointer;transition:background 0.2s;font-family:var(--font-body);width:100%;text-align:left;" onmouseover="this.style.background='rgba(37,211,102,0.18)'" onmouseout="this.style.background='rgba(37,211,102,0.08)'">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <div>
+          <div style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;">San Miguel</div>
+          <div style="font-size:12px;opacity:0.8;margin-top:2px;font-weight:300;">+54 9 11 3569-0116</div>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // NAV scroll
+  function openPedirModal() {
+    const m = document.getElementById('pedirModal');
+    m.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+  function closePedirModal() {
+    document.getElementById('pedirModal').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+  document.getElementById('pedirModal').addEventListener('click', function(e) {
+    if (e.target === this) closePedirModal();
+  });
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hamburger
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('mobileClose').addEventListener('click', closeMobile);
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Tabs
+  function showTab(id) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Fade in observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Form
+  function handleSubmit() {
+    const n = document.getElementById('nombre').value.trim();
+    const e = document.getElementById('email').value.trim();
+    const m = document.getElementById('mensaje').value.trim();
+    if (!n || !e || !m) { alert('Por favor completá todos los campos requeridos.'); return; }
+    document.getElementById('form-success').style.display = 'block';
+    document.getElementById('nombre').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('asunto').value = '';
+    document.getElementById('mensaje').value = '';
+  }
+
+  function openLlamarModal() {
+    document.getElementById('llamarModal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+  function openWaModal() {
+    document.getElementById('waModal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+  function openLocalModal() {
+    const n = document.getElementById('nombre').value.trim();
+    const e = document.getElementById('email').value.trim();
+    const m = document.getElementById('mensaje').value.trim();
+    if (!n || !e || !m) { alert('Por favor completá todos los campos requeridos.'); return; }
+    document.getElementById('localModal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+  function sendFormWA(phone, local) {
+    const n = document.getElementById('nombre').value.trim();
+    const e = document.getElementById('email').value.trim();
+    const a = document.getElementById('asunto').value.trim();
+    const m = document.getElementById('mensaje').value.trim();
+    const text = `Hola Sushi Katsu ${local}! 👋%0A%0ANombre: ${n}%0AEmail: ${e}%0AAsunto: ${a}%0AMensaje: ${m}`;
+    window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+    document.getElementById('localModal').style.display = 'none';
+    document.body.style.overflow = '';
+    document.getElementById('form-success').style.display = 'block';
+    document.getElementById('nombre').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('asunto').value = '';
+    document.getElementById('mensaje').value = '';
+  }
+  // Cerrar modales al click en overlay
+  ['llamarModal','waModal','localModal'].forEach(id => {
+    document.getElementById(id).addEventListener('click', function(e) {
+      if (e.target === this) { this.style.display = 'none'; document.body.style.overflow = ''; }
+    });
+  });
+
+  // Reservas
+  function enviarReservaWA() {
+    const nombre = document.getElementById('resNombre').value.trim();
+    const phone = document.getElementById('resPhone').value.trim();
+    const fecha = document.getElementById('resFecha').value;
+    const hora = document.getElementById('resHora').value;
+    const personas = document.getElementById('resPersonas').value;
+    const local = document.getElementById('resLocal').value;
+    const nota = document.getElementById('resNota').value.trim();
+
+    if (!nombre || !phone || !fecha || !hora || !personas || !local) {
+      alert('Por favor completá todos los campos obligatorios para la reserva.');
+      return;
+    }
+
+    const phones = { 'don-torcuato': '5491150423370', 'san-miguel': '5491135690116' };
+    const localNames = { 'don-torcuato': 'Don Torcuato', 'san-miguel': 'San Miguel' };
+
+    const fechaFormatted = new Date(fecha + 'T00:00:00').toLocaleDateString('es-AR', { weekday:'long', day:'numeric', month:'long' });
+
+    let msg = `🗓️ *RESERVA – SUSHI KATSU ${localNames[local].toUpperCase()}*\n`;
+    msg += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+    msg += `👤 *Datos:*\n`;
+    msg += `   Nombre: ${nombre}\n`;
+    msg += `   Teléfono: ${phone}\n\n`;
+    msg += `📅 *Detalle de la reserva:*\n`;
+    msg += `   Fecha: ${fechaFormatted}\n`;
+    msg += `   Hora: ${hora} hs\n`;
+    msg += `   Personas: ${personas}\n`;
+    msg += `   Local: ${localNames[local]}\n`;
+    if (nota) msg += `\n📝 *Aclaraciones:*\n   ${nota}\n`;
+    msg += `\n_Reserva enviada desde sushikatsu.com_`;
+
+    window.open(`https://wa.me/${phones[local]}?text=${encodeURIComponent(msg)}`, '_blank');
+    document.getElementById('res-success').style.display = 'block';
+    document.getElementById('resNombre').value = '';
+    document.getElementById('resPhone').value = '';
+    document.getElementById('resFecha').value = '';
+    document.getElementById('resHora').value = '';
+    document.getElementById('resPersonas').value = '';
+    document.getElementById('resLocal').value = '';
+    document.getElementById('resNota').value = '';
+    setTimeout(() => document.getElementById('res-success').style.display = 'none', 5000);
+  }
+</script>
+</body>
+</html>

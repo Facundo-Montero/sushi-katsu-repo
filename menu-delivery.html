@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menú Delivery – Sushi Katsu</title>
+  <meta name="description" content="Menú de delivery de Sushi Katsu: rolls, combinados, entradas y platos calientes para pedir a casa." />
+  <link rel="icon" type="image/x-icon" href="sushikatsu_img/logo.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --deep: #111111;
+      --card: #161616;
+      --border: #222222;
+      --red: #1e73be;
+      --red-light: #3a8cd1;
+      --gold: #ffffff;
+      --gold-light: #eaf4fb;
+      --celeste: #75aadb;
+      --celeste-light: #9cc4e8;
+      --white: #f5f0eb;
+      --muted: #7a7068;
+      --green: #25D366;
+      --font-display: 'Shippori Mincho', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: var(--font-body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 40px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      transition: padding 0.3s;
+    }
+    nav.scrolled { padding: 4px 40px; }
+    .nav-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .nav-confetti i { position: absolute; top: -16px; opacity: 0; border-radius: 1px; animation-name: navConfettiFall; animation-timing-function: linear; animation-iteration-count: infinite; }
+    .nav-confetti i:nth-child(3n) { background: var(--celeste); }
+    .nav-confetti i:nth-child(3n+1) { background: var(--white); }
+    .nav-confetti i:nth-child(3n+2) { background: var(--celeste-light); }
+    @keyframes navConfettiFall { 0% { transform: translateY(-16px) rotate(0deg); opacity: 0; } 8% { opacity: 0.9; } 92% { opacity: 0.9; } 100% { transform: translateY(190px) rotate(340deg); opacity: 0; } }
+    .nav-logo { position: relative; z-index: 1; }
+    .nav-logo img { height: 108px; width: auto; filter: brightness(1.1); }
+    .nav-links { position: relative; z-index: 1; }
+    .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; transition: color 0.25s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--celeste-light); }
+    .nav-cta { background: var(--red); color: #fff !important; padding: 10px 22px; border-radius: 2px; font-weight: 500 !important; letter-spacing: 0.08em !important; }
+    .nav-cta:hover { background: var(--red-light) !important; color: #fff !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px 10px; background: var(--black); border: 1px solid rgba(30,115,190,0.6); }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--red); border-radius: 2px; transition: all 0.3s; }
+    .mobile-menu { display: none; position: fixed; inset: 0; z-index: 200; background: var(--black); flex-direction: column; align-items: center; justify-content: center; gap: 32px; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: var(--font-display); font-size: 2rem; color: var(--white); text-decoration: none; transition: color 0.2s; }
+    .mobile-menu a:hover, .mobile-menu a.active { color: var(--gold); }
+    .mobile-close { position: absolute; top: 24px; right: 32px; background: none; border: none; color: var(--white); font-size: 32px; cursor: pointer; }
+
+    /* HERO */
+    .menu-hero {
+      min-height: 340px; background: var(--deep);
+      display: flex; align-items: flex-end;
+      position: relative; overflow: hidden; padding-top: 132px;
+    }
+    .menu-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 50%; opacity: 0.18; }
+    .menu-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--deep) 0%, transparent 60%); }
+    .menu-hero-content { position: relative; z-index: 2; padding: 48px 40px; max-width: 1200px; margin: 0 auto; width: 100%; }
+    .menu-hero-eyebrow { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--celeste-light); font-weight: 500; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+    .menu-hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--celeste); }
+    .menu-hero h1 { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 700; line-height: 1.05; }
+    .menu-hero h1 em { font-style: normal; color: var(--red); }
+    .menu-hero-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .menu-hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3);
+      padding: 7px 16px;
+      font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold);
+    }
+    .menu-hero-badge.green { background: rgba(37,211,102,0.08); border-color: rgba(37,211,102,0.25); color: #4cd96e; }
+
+    /* STRIP */
+    .strip { background: var(--red); padding: 12px 0; overflow: hidden; white-space: nowrap; }
+    .strip-inner { display: inline-flex; gap: 48px; animation: marquee 28s linear infinite; }
+    .strip span { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.85); font-weight: 500; }
+    .strip-dot { color: rgba(255,255,255,0.4); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* PROMOS BANNER */
+    .promos-banner { background: var(--card); border-bottom: 1px solid var(--border); padding: 20px 40px; }
+    .promos-inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .promo-tag { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); padding: 10px 18px; }
+    .promo-tag-pct { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--gold); }
+    .promo-tag-info { display: flex; flex-direction: column; }
+    .promo-tag-label { font-size: 12px; font-weight: 600; color: var(--white); letter-spacing: 0.04em; }
+    .promo-tag-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .promo-divider { width: 1px; height: 36px; background: var(--border); }
+    .promo-note { font-size: 11px; color: var(--muted); letter-spacing: 0.05em; }
+
+    /* PEDIDO RAPIDO */
+    .pedido-rapido {
+      background: var(--deep); border-bottom: 1px solid var(--border); padding: 20px 40px;
+    }
+    .pedido-rapido-inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .pedido-rapido-text { font-size: 13px; color: var(--muted); }
+    .pedido-rapido-text strong { color: var(--white); }
+    .pedido-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.3);
+      color: #4cd96e; padding: 10px 20px;
+      font-family: var(--font-body); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .btn-wa:hover { background: rgba(37,211,102,0.2); }
+    .btn-tel {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; border: 1px solid var(--border);
+      color: var(--white); padding: 10px 20px;
+      font-family: var(--font-body); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none; transition: border-color 0.2s;
+    }
+    .btn-tel:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* LAYOUT */
+    .menu-page { background: var(--deep); padding: 60px 0 80px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+    /* STICKY ANCHOR NAV — salta a cada sección, no oculta nada */
+    .tabs-wrapper {
+      position: sticky; top: 124px; z-index: 99;
+      background: rgba(17,17,17,0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 40px; margin: 0 -40px 48px;
+      box-shadow: 0 8px 24px 4px rgba(10,10,10,0.6);
+    }
+    /* edge fades = signal "hay más, deslizá" */
+    .tabs-wrapper::before,
+    .tabs-wrapper::after {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 56px;
+      pointer-events: none; z-index: 2;
+    }
+    .tabs-wrapper::before { left: 0; background: linear-gradient(to right, rgba(17,17,17,0.96), transparent); }
+    .tabs-wrapper::after { right: 0; background: linear-gradient(to left, rgba(17,17,17,0.96), transparent); transition: opacity .3s; }
+    /* flecha pulsante = pista deslizable */
+    .tabs-hint {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      z-index: 3; pointer-events: none; color: var(--celeste);
+      font-size: 20px; line-height: 1; transition: opacity .3s; animation: hintSlide 1.4s ease-in-out infinite;
+    }
+    @keyframes hintSlide { 0%,100% { transform: translateY(-50%) translateX(0); opacity: .55; } 50% { transform: translateY(-50%) translateX(5px); opacity: 1; } }
+    .menu-tabs { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--red) transparent; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+    .menu-tabs::-webkit-scrollbar { height: 4px; }
+    .menu-tabs::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+    .tabs-wrapper.at-end .tabs-hint { opacity: 0; } .tabs-wrapper.at-end::after { opacity: 0; }
+    .tab-btn {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--muted); padding: 9px 18px; white-space: nowrap;
+      font-family: var(--font-body); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.2s; text-decoration: none; flex-shrink: 0;
+    }
+    .tab-btn:hover { border-color: var(--celeste); color: var(--celeste-light); }
+    .tab-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+    /* PANELS — carta completa, todo visible de corrido */
+    .menu-panel { display: block; margin-bottom: 64px; scroll-margin-top: 185px; }
+    .panel-header { margin-bottom: 28px; padding-bottom: 14px; border-bottom: 2px solid var(--red); display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .panel-header h2 { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--red); }
+    .panel-header p { color: var(--muted); margin-top: 4px; font-size: 14px; font-style: italic; }
+
+    /* GRID — estilo carta, denso y legible */
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; }
+    .menu-item { background: transparent; padding: 14px 0; border-bottom: 1px dotted rgba(255,255,255,0.12); transition: none; }
+    .menu-item:hover { background: transparent; }
+    .menu-item-header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+    .menu-item-name { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--white); }
+    .menu-item-price { font-size: 14px; color: var(--celeste-light); white-space: nowrap; font-weight: 600; }
+    .menu-item-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-top: 2px; }
+    .menu-item-prices { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .price-pill { background: rgba(30,115,190,0.12); border: 1px solid rgba(30,115,190,0.3); padding: 3px 11px; font-size: 12px; color: var(--celeste-light); }
+    .vg-badge { display: inline-block; background: rgba(80,160,80,0.15); border: 1px solid rgba(80,160,80,0.3); color: #6dbf6d; font-size: 10px; letter-spacing: 0.1em; padding: 2px 7px; margin-right: 6px; vertical-align: middle; }
+
+    /* COMBO */
+    .combo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .combo-item { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-left: 3px solid var(--red); padding: 20px 24px; transition: border-color 0.2s; }
+    .combo-item:hover { border-left-color: var(--celeste); }
+    .combo-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .combo-prices { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .combo-price-chip { background: rgba(30,115,190,0.12); border: 1px solid rgba(30,115,190,0.3); padding: 4px 12px; font-size: 12px; color: var(--celeste-light); }
+    .combo-desc { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+
+    /* CALIENTES */
+    .calientes-group { margin-bottom: 40px; }
+    .calientes-group-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--white); margin-bottom: 6px; display: flex; align-items: center; gap: 12px; }
+    .calientes-group-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .calientes-group-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; font-style: italic; }
+    .calientes-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; }
+    .calientes-item { background: transparent; padding: 12px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px dotted rgba(255,255,255,0.12); transition: none; }
+    .calientes-item:hover { background: transparent; }
+    .calientes-item-name { font-family: var(--font-display); font-size: 15px; font-weight: 600; }
+    .calientes-item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .calientes-item-price { font-size: 14px; color: var(--celeste-light); font-weight: 600; white-space: nowrap; }
+
+    /* SALSAS */
+    .salsas-box { background: var(--card); border: 1px solid var(--border); padding: 32px 36px; margin-top: 8px; }
+    .salsas-box h3 { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 6px; }
+    .salsas-box p { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.6; }
+    .salsas-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .salsa-tag { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); padding: 6px 14px; font-size: 13px; color: var(--gold-light); }
+    .salsa-tag small { font-size: 11px; color: var(--muted); margin-left: 4px; }
+
+    /* NOTE */
+    .menu-note { background: var(--card); border-left: 3px solid var(--celeste); padding: 16px 20px; margin-bottom: 32px; font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* PEDIDO CTA INLINE */
+    .pedido-cta-inline {
+      background: rgba(37,211,102,0.06); border: 1px solid rgba(37,211,102,0.2);
+      padding: 20px 24px; margin-top: 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .pedido-cta-inline p { font-size: 14px; color: var(--white); }
+    .pedido-cta-inline p span { color: var(--muted); font-size: 12px; display: block; margin-top: 2px; }
+
+    /* CTA */
+    .cta-pedido { background: var(--red); padding: 60px 0; margin-top: 60px; position: relative; overflow: hidden; }
+    .cta-pedido::before { content: 'KATSU'; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); font-family: var(--font-display); font-size: 160px; font-weight: 800; color: rgba(0,0,0,0.12); line-height: 1; pointer-events: none; }
+    .cta-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+    .cta-inner h2 { font-family: var(--font-display); font-size: 2.2rem; color: #fff; font-weight: 700; }
+    .cta-inner p { color: rgba(255,255,255,0.8); margin-top: 6px; }
+    .cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-white { background: #fff; color: var(--red); padding: 14px 32px; font-family: var(--font-body); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; text-decoration: none; display: inline-block; transition: transform 0.2s, box-shadow 0.2s; }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .btn-dark-outline { background: transparent; color: #fff; padding: 13px 32px; border: 2px solid rgba(255,255,255,0.5); font-family: var(--font-body); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; text-decoration: none; display: inline-block; transition: border-color 0.2s, transform 0.2s; }
+    .btn-dark-outline:hover { border-color: #fff; transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer { background: #070707; border-top: 1px solid var(--border); padding: 40px 0 28px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-logo img { height: 72px; filter: brightness(0.8); }
+    .footer-copy { color: var(--muted); font-size: 13px; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--white); }
+
+    /* FADE IN */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .menu-panel { scroll-margin-top: 200px; }
+      nav { padding: 6px 20px; }
+      nav { justify-content: center; }
+      nav.scrolled { padding: 10px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .menu-hero-content { padding: 32px 20px; }
+      .promos-banner, .pedido-rapido { padding: 16px 20px; }
+      .menu-page { padding: 40px 0 60px; }
+      .container { padding: 0 20px; }
+      .tabs-wrapper { padding: 12px 20px; margin: 0 -20px 36px; top: 138px; }
+      .menu-grid { grid-template-columns: 1fr; gap: 0; }
+      .combo-grid { grid-template-columns: 1fr; }
+      .calientes-list { grid-template-columns: 1fr; gap: 0; }
+      .cta-pedido::before { display: none; }
+      .cta-inner { flex-direction: column; align-items: flex-start; }
+      .footer-inner { flex-direction: column; align-items: center; text-align: center; }
+      .footer-links { justify-content: center; }
+      .pedido-cta-inline { flex-direction: column; gap: 12px; }
+      .pedido-rapido-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar" data-top><span id="top"></span>
+  <div class="nav-confetti" aria-hidden="true">
+      <i style="left:63.0%; width:6px; height:10px; animation-duration:2.46s; animation-delay:-3.26s;"></i>
+      <i style="left:10.9%; width:8px; height:13px; animation-duration:4.18s; animation-delay:-2.05s;"></i>
+      <i style="left:10.1%; width:6px; height:12px; animation-duration:2.96s; animation-delay:-1.79s;"></i>
+      <i style="left:69.0%; width:7px; height:15px; animation-duration:3.41s; animation-delay:-2.48s;"></i>
+      <i style="left:1.6%; width:7px; height:12px; animation-duration:4.33s; animation-delay:-1.36s;"></i>
+      <i style="left:21.9%; width:8px; height:13px; animation-duration:4.23s; animation-delay:-4.04s;"></i>
+      <i style="left:83.2%; width:8px; height:15px; animation-duration:3.85s; animation-delay:-0.87s;"></i>
+      <i style="left:95.4%; width:7px; height:14px; animation-duration:3.31s; animation-delay:-2.02s;"></i>
+      <i style="left:69.3%; width:7px; height:15px; animation-duration:2.51s; animation-delay:-3.47s;"></i>
+      <i style="left:84.0%; width:8px; height:16px; animation-duration:4.48s; animation-delay:-2.79s;"></i>
+      <i style="left:36.4%; width:7px; height:14px; animation-duration:3.29s; animation-delay:-3.56s;"></i>
+      <i style="left:67.3%; width:6px; height:10px; animation-duration:2.57s; animation-delay:-1.64s;"></i>
+      <i style="left:37.8%; width:6px; height:12px; animation-duration:4.77s; animation-delay:-1.62s;"></i>
+      <i style="left:82.8%; width:5px; height:10px; animation-duration:4.26s; animation-delay:-3.47s;"></i>
+      <i style="left:39.9%; width:7px; height:12px; animation-duration:2.56s; animation-delay:-0.39s;"></i>
+      <i style="left:49.4%; width:6px; height:11px; animation-duration:4.52s; animation-delay:-1.61s;"></i>
+      <i style="left:24.9%; width:8px; height:17px; animation-duration:3.75s; animation-delay:-3.32s;"></i>
+      <i style="left:39.7%; width:8px; height:13px; animation-duration:2.93s; animation-delay:-0.01s;"></i>
+      <i style="left:5.6%; width:8px; height:16px; animation-duration:2.66s; animation-delay:-1.68s;"></i>
+      <i style="left:38.3%; width:7px; height:15px; animation-duration:3.83s; animation-delay:-2.39s;"></i>
+      <i style="left:84.5%; width:7px; height:14px; animation-duration:2.43s; animation-delay:-1.26s;"></i>
+      <i style="left:34.0%; width:5px; height:11px; animation-duration:3.1s; animation-delay:-3.79s;"></i>
+      <i style="left:86.0%; width:6px; height:11px; animation-duration:3.03s; animation-delay:-2.25s;"></i>
+      <i style="left:11.3%; width:6px; height:10px; animation-duration:3.9s; animation-delay:-0.71s;"></i>
+      <i style="left:75.0%; width:5px; height:10px; animation-duration:3.69s; animation-delay:-1.0s;"></i>
+      <i style="left:48.4%; width:7px; height:12px; animation-duration:2.67s; animation-delay:-2.87s;"></i>
+  </div>
+  <a href="#top" class="nav-logo"><img src="sushikatsu_img/logocuadrado1.webp" alt="Sushi Katsu" /></a>
+  <ul class="nav-links">
+    <li><a href="https://wa.me/5491150423370" target="_blank" class="nav-cta">Pedir ahora</a></li>
+  </ul>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" style="display:none;"></div>
+
+<!-- HERO -->
+<div class="menu-hero">
+  <img class="menu-hero-bg" src="sushikatsu_img/roll.webp" alt="Sushi Katsu delivery" />
+  <div class="menu-hero-content">
+    <div class="menu-hero-eyebrow">Sushi Katsu</div>
+    <h1>Menú <em>Delivery</em></h1>
+    <div class="menu-hero-badges">
+      <div class="menu-hero-badge">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Mediodía: 11–15 hs · Noche: 18–00 hs
+      </div>
+      <div class="menu-hero-badge green">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Pedí por WhatsApp
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STRIP -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-inner">
+    <span>DELIVERY</span><span class="strip-dot">✦</span>
+    <span>TAKE AWAY</span><span class="strip-dot">✦</span>
+    <span>COMBINADOS</span><span class="strip-dot">✦</span>
+    <span>ROLLS</span><span class="strip-dot">✦</span>
+    <span>NIGUIRIS</span><span class="strip-dot">✦</span>
+    <span>SASHIMIS</span><span class="strip-dot">✦</span>
+    <span>PLATOS CALIENTES</span><span class="strip-dot">✦</span>
+    <span>DELIVERY</span><span class="strip-dot">✦</span>
+    <span>TAKE AWAY</span><span class="strip-dot">✦</span>
+    <span>COMBINADOS</span><span class="strip-dot">✦</span>
+    <span>ROLLS</span><span class="strip-dot">✦</span>
+    <span>NIGUIRIS</span><span class="strip-dot">✦</span>
+    <span>SASHIMIS</span><span class="strip-dot">✦</span>
+    <span>PLATOS CALIENTES</span><span class="strip-dot">✦</span>
+  </div>
+</div>
+
+<!-- PROMOS BANNER -->
+<div class="promos-banner">
+  <div class="promos-inner">
+    <div class="promo-tag">
+      <div class="promo-tag-pct">15%</div>
+      <div class="promo-tag-info">
+        <span class="promo-tag-label">OFF — Lunes a Viernes</span>
+        <span class="promo-tag-sub">Mediodía (11 a 15 hs) · Efectivo</span>
+      </div>
+    </div>
+    <div class="promo-divider"></div>
+    <div class="promo-tag">
+      <div class="promo-tag-pct">10%</div>
+      <div class="promo-tag-info">
+        <span class="promo-tag-label">OFF — Todos los días</span>
+        <span class="promo-tag-sub">Noche (18 a 00 hs) · Efectivo</span>
+      </div>
+    </div>
+    <div class="promo-divider"></div>
+    <span class="promo-note">★ No acumulables con otras promos</span>
+  </div>
+</div>
+
+<!-- PEDIDO RÁPIDO -->
+<div class="pedido-rapido">
+  <div class="pedido-rapido-inner">
+    <div class="pedido-rapido-text"><strong>Hacé tu pedido ahora</strong> — Te respondemos por WhatsApp o por teléfono.</div>
+    <div class="pedido-btns">
+      <a href="https://wa.me/5491150423370?text=Hola%20Sushi%20Katsu%20Don%20Torcuato!%20Quiero%20hacer%20un%20pedido." target="_blank" class="btn-wa">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Don Torcuato
+      </a>
+      <a href="https://wa.me/5491135690116?text=Hola%20Sushi%20Katsu%20San%20Miguel!%20Quiero%20hacer%20un%20pedido." target="_blank" class="btn-wa">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        San Miguel
+      </a>
+      <a href="tel:5263-7434" class="btn-tel">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+        5263-7434
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- MENU PAGE -->
+<section class="menu-page">
+  <div class="container">
+
+    <!-- STICKY TABS -->
+    <div class="tabs-wrapper">
+      <div class="menu-tabs" role="tablist">
+        <a class="tab-btn active" href="#tab-entradas">Entradas</a>
+        <a class="tab-btn" href="#tab-combinados">Combinados</a>
+        <a class="tab-btn" href="#tab-rolls-trad">Rolls Tradicionales</a>
+        <a class="tab-btn" href="#tab-rolls-esp">Rolls Especiales</a>
+        <a class="tab-btn" href="#tab-rolls-tibios">Rolls Tibios</a>
+        <a class="tab-btn" href="#tab-rolls-veg">Vegetarianos</a>
+        <a class="tab-btn" href="#tab-niguiris">Niguiris</a>
+        <a class="tab-btn" href="#tab-sashimis">Sashimis</a>
+        <a class="tab-btn" href="#tab-temakis">Temakis</a>
+        <a class="tab-btn" href="#tab-geishas">Geishas</a>
+        <a class="tab-btn" href="#tab-calientes">Platos Calientes</a>
+      </div>
+      <span class="tabs-hint" aria-hidden="true">›</span>
+    </div>
+
+    <!-- ENTRADAS -->
+    <div class="menu-panel" id="tab-entradas">
+      <div class="panel-header"><h2>Entradas</h2><p>Para empezar con todo.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Bastoncitos de Pollo</span></div>
+          <div class="menu-item-desc">Clásicas nuggets de pollo con salsa de mostaza japonesa.</div>
+          <div class="menu-item-prices"><span class="price-pill">x5 · $10.500</span><span class="price-pill">x10 · $18.500</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Langostinos Crispy</span></div>
+          <div class="menu-item-desc">Langostinos rebozados en panko y salsa tonkatsu.</div>
+          <div class="menu-item-prices"><span class="price-pill">x5 · $13.200</span><span class="price-pill">x10 · $23.100</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Arrolladitos Primavera</span><span class="menu-item-price">$12.700</span></div>
+          <div class="menu-item-desc">4 empanaditas de carne.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Wonton</span><span class="menu-item-price">$12.700</span></div>
+          <div class="menu-item-desc">5 mini empanaditas de salmón con mozzarella y salsa Teriyaki.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name"><span class="vg-badge">VG</span>Wonton Verde Vegetariano</span><span class="menu-item-price">$11.000</span></div>
+          <div class="menu-item-desc">5 mini empanaditas de verduritas salteadas con salsa agridulce y muzzarella.</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Brochettes</span><span class="menu-item-price">$13.200</span></div>
+          <div class="menu-item-desc">2 palillos de pollo, carne, cerdo, verduras agridulces con arroz blanco al vapor y sésamo.</div>
+        </div>
+      </div>
+
+      <div class="salsas-box" style="margin-top:32px;">
+        <h3>Salsas sin costo</h3>
+        <p>Te recomendamos agregar sin costo a tu pedido de sushi cualquiera de nuestras salsas:</p>
+        <div class="salsas-list">
+          <span class="salsa-tag">Miel de maracuyá <small>(pulpa de maracuyá, miel)</small></span>
+          <span class="salsa-tag">Buenos Aires <small>(soja, miel, sésamo)</small></span>
+          <span class="salsa-tag">Wacamole <small>(palta, limón, morroncitos, verdeo)</small></span>
+          <span class="salsa-tag">Futurama <small>(mostaza, miel)</small></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMBINADOS -->
+    <div class="menu-panel" id="tab-combinados">
+      <div class="panel-header"><h2>Combinados</h2><p>La mejor forma de probar todo. Las piezas no pueden modificarse.</p></div>
+      <div class="menu-note">★ Las piezas de los combinados no pueden modificarse.</div>
+      <div class="combo-grid">
+        <div class="combo-item">
+          <div class="combo-name">Tokio</div>
+          <div class="combo-prices"><span class="combo-price-chip">15 pzas · $30.500</span><span class="combo-price-chip">20 pzas · $40.600</span><span class="combo-price-chip">30 pzas · $59.700</span><span class="combo-price-chip">45 pzas · $87.800</span><span class="combo-price-chip">60 pzas · $116.400</span></div>
+          <div class="combo-desc">Kanikama, trucha patagónica cocida y trucha patagónica fresca. Niguiris de trucha, philadelphia, new york, california, california cheese, grill rolls, makis de kanikama.</div>
+        </div>
+        <div class="combo-item">
+          <div class="combo-name">Okinawa</div>
+          <div class="combo-prices"><span class="combo-price-chip">15 pzas · $33.800</span><span class="combo-price-chip">20 pzas · $45.100</span><span class="combo-price-chip">30 pzas · $66.600</span><span class="combo-price-chip">45 pzas · $98.700</span><span class="combo-price-chip">60 pzas · $130.200</span></div>
+          <div class="combo-desc">Para los amantes de la trucha patagónica. Miami, phila, niguirs, new york, makis, Rolls Sensación y Tartar.</div>
+        </div>
+        <div class="combo-item">
+          <div class="combo-name">Sake</div>
+          <div class="combo-prices"><span class="combo-price-chip">15 pzas · $36.600</span><span class="combo-price-chip">20 pzas · $48.200</span><span class="combo-price-chip">30 pzas · $71.900</span><span class="combo-price-chip">45 pzas · $106.000</span><span class="combo-price-chip">60 pzas · $140.000</span></div>
+          <div class="combo-desc">Premium de salmón y trucha patagónica. Philadelphia, sashimis, abocados, niguiris, new york, makis.</div>
+        </div>
+        <div class="combo-item">
+          <div class="combo-name">Katsu</div>
+          <div class="combo-prices"><span class="combo-price-chip">15 pzas · $36.200</span><span class="combo-price-chip">20 pzas · $47.700</span><span class="combo-price-chip">30 pzas · $69.600</span><span class="combo-price-chip">45 pzas · $103.200</span><span class="combo-price-chip">60 pzas · $137.000</span></div>
+          <div class="combo-desc">Salmón, trucha patagónica y langostinos. Incluye el Umai Roll. Roll bs as, anaki, philadelphia, niguiris de trucha, coronado, umai, roll de langostinos.</div>
+        </div>
+        <div class="combo-item">
+          <div class="combo-name">Osaka</div>
+          <div class="combo-prices"><span class="combo-price-chip">15 pzas · $39.200</span><span class="combo-price-chip">20 pzas · $51.700</span><span class="combo-price-chip">30 pzas · $77.000</span><span class="combo-price-chip">45 pzas · $113.000</span><span class="combo-price-chip">60 pzas · $149.300</span></div>
+          <div class="combo-desc">Trucha fresca, trucha ahumada, langostinos, calentitos e incluye el Ebi Roll. Philadelphia, geishas de salmón, roll fried, roll de langostinos, ebi roll, niguiris de langostinos, boston.</div>
+        </div>
+        <div class="combo-item">
+          <div class="combo-name">Furai</div>
+          <div class="combo-prices"><span class="combo-price-chip">12 pzas · $33.000</span><span class="combo-price-chip">24 pzas · $62.700</span><span class="combo-price-chip">48 pzas · $121.000</span></div>
+          <div class="combo-desc">Rolls tibios con trucha patagónica y langostinos. Fried, hot, milano, phila hot.</div>
+        </div>
+        <div class="combo-item">
+          <div class="combo-name">Crazy</div>
+          <div class="combo-prices"><span class="combo-price-chip">26 pzas · $52.800</span></div>
+          <div class="combo-desc">Salmón fresco, trucha patagónica, langostinos e incluye el Phila Hot. Anaki, california cheese, california, phila, new york, tamago, bs. as., phila hot.</div>
+        </div>
+        <div class="combo-item">
+          <div class="combo-name"><span class="vg-badge">VG</span>Combinado Veggie</div>
+          <div class="combo-prices"><span class="combo-price-chip">16 pzas · $30.800</span></div>
+          <div class="combo-desc">Vegetarianos, cucumber, nasu, nuevo sol.</div>
+        </div>
+      </div>
+
+      <div class="pedido-cta-inline">
+        <p>¿Sabés lo que querés? Hacé tu pedido ahora.<span>Te responden en minutos.</span></p>
+        <div class="pedido-btns">
+          <a href="https://wa.me/5491150423370?text=Hola!%20Quiero%20pedir%20un%20combinado." target="_blank" class="btn-wa">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp Don Torcuato
+          </a>
+          <a href="https://wa.me/5491135690116?text=Hola!%20Quiero%20pedir%20un%20combinado." target="_blank" class="btn-wa">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp San Miguel
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROLLS TRADICIONALES -->
+    <div class="menu-panel" id="tab-rolls-trad">
+      <div class="panel-header"><h2>Rolls Tradicionales</h2><p>Los clásicos que nunca fallan.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Philadelphia</span></div><div class="menu-item-desc">Trucha patagónica, phila.</div><div class="menu-item-prices"><span class="price-pill">x5 · $13.800</span><span class="price-pill">x10 · $24.500</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">New York</span></div><div class="menu-item-desc">Trucha patagónica, palta.</div><div class="menu-item-prices"><span class="price-pill">x5 · $13.800</span><span class="price-pill">x10 · $24.500</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Miami</span></div><div class="menu-item-desc">Trucha patagónica, phila, palta.</div><div class="menu-item-prices"><span class="price-pill">x5 · $13.800</span><span class="price-pill">x10 · $24.500</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Tuna</span></div><div class="menu-item-desc">Atún, verdeo, mayonesa.</div><div class="menu-item-prices"><span class="price-pill">x5 · $13.800</span><span class="price-pill">x10 · $24.500</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Skin</span></div><div class="menu-item-desc">Piel de salmón agridulce, phila.</div><div class="menu-item-prices"><span class="price-pill">x5 · $13.800</span><span class="price-pill">x10 · $24.500</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">California</span></div><div class="menu-item-desc">Kanikama, palta.</div><div class="menu-item-prices"><span class="price-pill">x5 · $13.800</span><span class="price-pill">x10 · $24.500</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">California Cheese</span></div><div class="menu-item-desc">Kanikama, phila.</div><div class="menu-item-prices"><span class="price-pill">x5 · $13.800</span><span class="price-pill">x10 · $24.500</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Grill</span></div><div class="menu-item-desc">Salmón cocido, verdeo.</div><div class="menu-item-prices"><span class="price-pill">x5 · $13.800</span><span class="price-pill">x10 · $24.500</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Crunch</span></div><div class="menu-item-desc">Salmón cocido con miel, cubierto con batatas fritas y sésamo.</div><div class="menu-item-prices"><span class="price-pill">x5 · $13.800</span><span class="price-pill">x10 · $24.500</span></div></div>
+      </div>
+    </div>
+
+    <!-- ROLLS ESPECIALES -->
+    <div class="menu-panel" id="tab-rolls-esp">
+      <div class="panel-header"><h2>Rolls Especiales</h2><p>Combinaciones únicas que nos destacan.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Ebi</span></div><div class="menu-item-desc">Langostinos, salmón ahumado, phila, lluvia de batatas fritas y salsa de maracuyá.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Coronado Roll</span></div><div class="menu-item-desc">Langostinos, phila, tamago, coronado con praliné de nuez.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Pasión Maracuyá</span></div><div class="menu-item-desc">Trucha patagónica, langostinos rebozados fritos, phila y salsa de miel de maracuyá.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Mango Roll</span></div><div class="menu-item-desc">Trucha patagónica, phila, mango.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Pirámide</span></div><div class="menu-item-desc">Piel de salmón grillada agridulce, phila, verdeo, salsa buenos aires.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Mississippi</span></div><div class="menu-item-desc">Trucha patagónica por fuera, phila, palta.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Feel</span></div><div class="menu-item-desc">Tamago por fuera, kanikama, phila, praliné, salsa buenos aires.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Tamago</span></div><div class="menu-item-desc">Tamago por fuera, trucha patagónica, phila, durazno.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Anaki</span></div><div class="menu-item-desc">Palta por fuera, trucha patagónica, phila.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Langostinos</span></div><div class="menu-item-desc">Langostinos, phila, palta.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Buenos Aires</span></div><div class="menu-item-desc">Trucha patagónica por fuera, langostinos, phila y salsa buenos aires.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Sweet</span></div><div class="menu-item-desc">Salmón, phila, palta, durazno y salsa de maracuyá.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Boston</span></div><div class="menu-item-desc">Salmón ahumado, phila, palta.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Futurama</span></div><div class="menu-item-desc">Langostinos rebozados, palta, salsa de miel y mostaza.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Sake Tempura</span></div><div class="menu-item-desc">Trucha patagónica tempura, palta.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Jalisco</span></div><div class="menu-item-desc">Trucha patagónica, phila, coronado con guacamole.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Sensación</span></div><div class="menu-item-desc">Trucha patagónica y phila envuelto en tamago sin alga.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Tartar</span></div><div class="menu-item-desc">Phila, palta, cubierto con tartar de trucha patagónica.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Umai</span></div><div class="menu-item-desc">Langostinos rebozados fritos, phila, batatas fritas y salsa tonkatsu.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $27.600</span></div></div>
+      </div>
+    </div>
+
+    <!-- ROLLS TIBIOS -->
+    <div class="menu-panel" id="tab-rolls-tibios">
+      <div class="panel-header"><h2>Rolls Tibios</h2><p>Rebozados y crocantes por fuera, tiernos por dentro.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Milano</span></div><div class="menu-item-desc">Mississippi rebozado, trucha patagónica.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $28.300</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Fried</span></div><div class="menu-item-desc">Langostinos, phila, rebozado.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $28.300</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Miroya</span></div><div class="menu-item-desc">Langostinos, trucha patagónica, phila, masa tempura crocante por fuera y salsa de miel de maracuyá.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $28.300</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Smoked</span></div><div class="menu-item-desc">Salmón ahumado, muzzarella.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $28.300</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Hot</span></div><div class="menu-item-desc">Trucha patagónica cocida, phila, con masa tempura crocante por fuera.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $28.300</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Phila Hot</span></div><div class="menu-item-desc">Trucha patagónica, phila, rebozado por fuera.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $28.300</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Paris</span></div><div class="menu-item-desc">Kanikama, phila, tamago, rebozado.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $28.300</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Firenze</span></div><div class="menu-item-desc">Trucha patagónica cocida rebozada por fuera.</div><div class="menu-item-prices"><span class="price-pill">x5 · $14.700</span><span class="price-pill">x10 · $28.300</span></div></div>
+      </div>
+    </div>
+
+    <!-- ROLLS VEGETARIANOS -->
+    <div class="menu-panel" id="tab-rolls-veg">
+      <div class="panel-header"><h2>Rolls Vegetarianos</h2><p>Opciones sin proteína animal, llenas de sabor.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name"><span class="vg-badge">VG</span>Vegetariano</span></div><div class="menu-item-desc">Palta, pepino, zanahoria (phila opcional).</div><div class="menu-item-prices"><span class="price-pill">x5 · $12.700</span><span class="price-pill">x10 · $22.300</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name"><span class="vg-badge">VG</span>Cucumber</span></div><div class="menu-item-desc">Phila, remolacha, palta, coronado con pickle de pepino.</div><div class="menu-item-prices"><span class="price-pill">x5 · $12.700</span><span class="price-pill">x10 · $22.300</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name"><span class="vg-badge">VG</span>Nasu</span></div><div class="menu-item-desc">Berenjena tempura, palta, hilo de zanahoria, aceite de oliva, verdeo, sésamo.</div><div class="menu-item-prices"><span class="price-pill">x5 · $12.700</span><span class="price-pill">x10 · $22.300</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name"><span class="vg-badge">VG</span>Nuevo Sol</span></div><div class="menu-item-desc">Tamago, phila, batatas fritas envuelto en lechuga y brotes del día.</div><div class="menu-item-prices"><span class="price-pill">x5 · $12.700</span><span class="price-pill">x10 · $22.300</span></div></div>
+      </div>
+      <div class="menu-note" style="margin-top:20px;"><span class="vg-badge">VG</span>Combinado Veggie (4 vegetarianos, 4 cucumber, 4 nasu, 4 nuevo sol) — $30.800</div>
+    </div>
+
+    <!-- NIGUIRIS -->
+    <div class="menu-panel" id="tab-niguiris">
+      <div class="panel-header"><h2>Niguiris</h2><p>Bocado de arroz cubierto con lo mejor del mar.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Salmón</span></div><div class="menu-item-prices"><span class="price-pill">x5 · $16.500</span><span class="price-pill">x10 · $29.700</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Salmón Ahumado</span></div><div class="menu-item-prices"><span class="price-pill">x5 · $17.100</span><span class="price-pill">x10 · $30.700</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Langostinos</span></div><div class="menu-item-prices"><span class="price-pill">x5 · $17.000</span><span class="price-pill">x10 · $30.000</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Kanikama</span></div><div class="menu-item-desc">Kanikama, palta.</div><div class="menu-item-prices"><span class="price-pill">x5 · $16.500</span><span class="price-pill">x10 · $29.700</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Pulpo</span></div><div class="menu-item-desc">Pulpo, pepino.</div><div class="menu-item-prices"><span class="price-pill">x5 · $18.700</span><span class="price-pill">x10 · $33.700</span></div></div>
+      </div>
+    </div>
+
+    <!-- SASHIMIS -->
+    <div class="menu-panel" id="tab-sashimis">
+      <div class="panel-header"><h2>Sashimis</h2><p>Láminas de pescados y mariscos en su estado más puro.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Salmón</span></div><div class="menu-item-prices"><span class="price-pill">x5 · $20.400</span><span class="price-pill">x10 · $36.600</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Langostinos</span></div><div class="menu-item-prices"><span class="price-pill">x5 · $19.300</span><span class="price-pill">x10 · $34.700</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Pulpo</span></div><div class="menu-item-prices"><span class="price-pill">x5 · $20.900</span><span class="price-pill">x10 · $37.600</span></div></div>
+      </div>
+    </div>
+
+    <!-- TEMAKIS -->
+    <div class="menu-panel" id="tab-temakis">
+      <div class="panel-header"><h2>Temakis</h2><p>Conitos de alga rellenos con phila y palta.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Trucha Patagónica</span></div><div class="menu-item-prices"><span class="price-pill">x1 · $19.400</span><span class="price-pill">x2 · $34.800</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Langostinos</span></div><div class="menu-item-prices"><span class="price-pill">x1 · $19.400</span><span class="price-pill">x2 · $34.800</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Ahumado</span></div><div class="menu-item-prices"><span class="price-pill">x1 · $20.400</span><span class="price-pill">x2 · $36.700</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Kanikama y Tamago</span></div><div class="menu-item-prices"><span class="price-pill">x1 · $15.700</span><span class="price-pill">x2 · $28.300</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name"><span class="vg-badge">VG</span>Vegetariano</span></div><div class="menu-item-desc">Zanahoria, berenjena tempura, palta, phila.</div><div class="menu-item-prices"><span class="price-pill">x1 · $15.700</span><span class="price-pill">x2 · $28.300</span></div></div>
+      </div>
+    </div>
+
+    <!-- GEISHAS -->
+    <div class="menu-panel" id="tab-geishas">
+      <div class="panel-header"><h2>Geishas</h2><p>Bocaditos rellenos sin arroz, intensos y delicados.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Salmón, phila, palta</span></div><div class="menu-item-prices"><span class="price-pill">x5 · $16.500</span><span class="price-pill">x10 · $29.700</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Salmón ahumado, phila, palta</span></div><div class="menu-item-prices"><span class="price-pill">x5 · $18.700</span><span class="price-pill">x10 · $33.700</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Salmón, camarón, phila, palta</span></div><div class="menu-item-prices"><span class="price-pill">x5 · $19.300</span><span class="price-pill">x10 · $34.700</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Salmón picante, tamago, phila</span></div><div class="menu-item-prices"><span class="price-pill">x5 · $19.300</span><span class="price-pill">x10 · $34.700</span></div></div>
+        <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Salmón, phila, mango y batatas fritas</span></div><div class="menu-item-prices"><span class="price-pill">x5 · $19.300</span><span class="price-pill">x10 · $34.700</span></div></div>
+      </div>
+    </div>
+
+    <!-- PLATOS CALIENTES -->
+    <div class="menu-panel" id="tab-calientes">
+      <div class="panel-header"><h2>Platos Calientes</h2><p>Para los que quieren algo más que sushi.</p></div>
+
+      <div class="calientes-group">
+        <div class="calientes-group-title">Yakimeshi</div>
+        <div class="calientes-group-sub">Arroz salteado con huevo, cebolla de verdeo y zanahoria.</div>
+        <div class="calientes-list">
+          <div class="calientes-item"><div><div class="calientes-item-name">Básico</div></div><div class="calientes-item-price">$22.800</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Pollo</div></div><div class="calientes-item-price">$27.200</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Cerdo</div></div><div class="calientes-item-price">$28.800</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Carne</div></div><div class="calientes-item-price">$30.800</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Sanmai</div><div class="calientes-item-sub">Yakimeshi, pollo, carne y cerdo.</div></div><div class="calientes-item-price">$29.300</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Pollo y Almendras</div></div><div class="calientes-item-price">$32.700</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Trucha Patagónica</div></div><div class="calientes-item-price">$35.900</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Trucha Patagónica Teriyaki Agridulce</div></div><div class="calientes-item-price">$37.000</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Langostinos</div></div><div class="calientes-item-price">$33.400</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Frutos de Mar</div></div><div class="calientes-item-price">$30.900</div></div>
+        </div>
+      </div>
+
+      <div class="calientes-group">
+        <div class="calientes-group-title"><span class="vg-badge">VG</span>Yasai</div>
+        <div class="calientes-group-sub">Mix de verduras al estilo Teppanyaki.</div>
+        <div class="calientes-list">
+          <div class="calientes-item"><div><div class="calientes-item-name"><span class="vg-badge">VG</span>Básico Vegetariano</div></div><div class="calientes-item-price">$22.800</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Pollo</div></div><div class="calientes-item-price">$27.200</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Cerdo</div></div><div class="calientes-item-price">$28.800</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Carne</div></div><div class="calientes-item-price">$30.800</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Sanmai</div><div class="calientes-item-sub">Vegetales, pollo, carne y cerdo.</div></div><div class="calientes-item-price">$29.300</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Pollo y Almendras</div></div><div class="calientes-item-price">$32.700</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Trucha Patagónica</div></div><div class="calientes-item-price">$35.900</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Trucha Patagónica Teriyaki Agridulce</div></div><div class="calientes-item-price">$37.000</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Langostinos</div></div><div class="calientes-item-price">$33.400</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Frutos de Mar</div></div><div class="calientes-item-price">$30.900</div></div>
+        </div>
+      </div>
+
+      <div class="calientes-group">
+        <div class="calientes-group-title">Fideos al Wok</div>
+        <div class="calientes-group-sub">Fideos salteados con vegetales mixtos.</div>
+        <div class="calientes-list">
+          <div class="calientes-item"><div><div class="calientes-item-name"><span class="vg-badge">VG</span>Básico</div></div><div class="calientes-item-price">$22.800</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Pollo</div></div><div class="calientes-item-price">$27.200</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Cerdo</div></div><div class="calientes-item-price">$28.800</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Carne</div></div><div class="calientes-item-price">$30.800</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Sanmai</div><div class="calientes-item-sub">Fideos, vegetales, pollo, carne y cerdo.</div></div><div class="calientes-item-price">$29.300</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Pollo y Almendras</div></div><div class="calientes-item-price">$32.700</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Trucha Patagónica</div></div><div class="calientes-item-price">$35.900</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Trucha Patagónica Teriyaki Agridulce</div></div><div class="calientes-item-price">$37.000</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Langostinos</div></div><div class="calientes-item-price">$33.400</div></div>
+          <div class="calientes-item"><div><div class="calientes-item-name">Frutos de Mar</div></div><div class="calientes-item-price">$30.900</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+</section>
+
+<!-- CTA -->
+<section class="cta-pedido">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <h2>¿Querés comer en el local?</h2>
+        <p>Visitanos en Don Torcuato o San Miguel · Tel: 5263-7434</p>
+      </div>
+      <div class="cta-actions">
+        <a href="https://wa.me/5491150423370" target="_blank" class="btn-white">Pedir por WhatsApp</a>
+        <a href="tel:5263-7434" class="btn-dark-outline">Llamar 5263-7434</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo"><img src="sushikatsu_img/logocuadrado1.webp" alt="Sushi Katsu" /></div>
+      <p class="footer-copy">© 2025 Sushi Katsu. Todos los derechos reservados. <span style="color:var(--muted); font-size:12px;">Desde 2008.</span></p>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/sushikatsu.ok/" target="_blank">Instagram</a>
+        <a href="https://www.facebook.com/KatsuDonTorcuato/" target="_blank">Facebook</a>
+        <a href="https://wa.me/5491150423370" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  const _hb = document.getElementById('hamburger');
+  if (_hb) _hb.addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('open');
+  });
+  const _mc = document.getElementById('mobileClose');
+  if (_mc) _mc.addEventListener('click', closeMobile);
+  function closeMobile() {
+    const m = document.getElementById('mobileMenu');
+    if (m) m.classList.remove('open');
+  }
+
+  // Scrollspy: resalta el botón de la sección visible
+  const tabLinks = Array.from(document.querySelectorAll('.tab-btn'));
+  const panels = tabLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = '#' + e.target.id;
+        tabLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+        const activeBtn = tabLinks.find(a => a.getAttribute('href') === id);
+        if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      }
+    });
+  }, { rootMargin: '-160px 0px -65% 0px', threshold: 0 });
+  panels.forEach(p => spy.observe(p));
+
+  // click tab → llevar el TÍTULO de la sección justo bajo nav + barra
+  tabLinks.forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      const navH = document.getElementById('navbar').offsetHeight;
+      const barH = document.querySelector('.tabs-wrapper').offsetHeight;
+      const y = target.getBoundingClientRect().top + window.scrollY - navH - barH + 1;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+      a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    });
+  });
+
+  // hide slide-hint + right fade when user reaches end of tab strip
+  const tabStrip = document.querySelector('.menu-tabs');
+  const tabWrap = document.querySelector('.tabs-wrapper');
+  if (tabStrip && tabWrap) {
+    const updEnd = () => {
+      const atEnd = tabStrip.scrollLeft + tabStrip.clientWidth >= tabStrip.scrollWidth - 4;
+      const noScroll = tabStrip.scrollWidth <= tabStrip.clientWidth + 4;
+      tabWrap.classList.toggle('at-end', atEnd || noScroll);
+    };
+    tabStrip.addEventListener('scroll', updEnd, { passive: true });
+    window.addEventListener('resize', updEnd);
+    updEnd();
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+</script>
+</body>
+</html>

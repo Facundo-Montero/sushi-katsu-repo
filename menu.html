@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menú – Sushi Katsu</title>
+  <meta name="description" content="Menú completo de Sushi Katsu: combinados, rolls, niguiris, sashimis, temakis, geishas y platos calientes." />
+  <link rel="icon" type="image/x-icon" href="sushikatsu_img/logo.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --deep: #111111;
+      --card: #161616;
+      --border: #222222;
+      --red: #1e73be;
+      --red-light: #3a8cd1;
+      --gold: #ffffff;
+      --gold-light: #eaf4fb;
+      --celeste: #75aadb;
+      --celeste-light: #9cc4e8;
+      --white: #f5f0eb;
+      --muted: #7a7068;
+      --green: #25D366;
+      --font-display: 'Shippori Mincho', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 40px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      transition: padding 0.3s;
+    }
+    nav.scrolled { padding: 4px 40px; }
+
+    /* Confeti mundialista, continuo, celeste y blanco */
+    .nav-confetti {
+      position: absolute; inset: 0; overflow: hidden;
+      pointer-events: none; z-index: 0;
+    }
+    .nav-confetti i {
+      position: absolute; top: -16px;
+      opacity: 0; border-radius: 1px;
+      animation-name: navConfettiFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    .nav-confetti i:nth-child(3n) { background: var(--celeste); }
+    .nav-confetti i:nth-child(3n+1) { background: var(--white); }
+    .nav-confetti i:nth-child(3n+2) { background: var(--celeste-light); }
+    @keyframes navConfettiFall {
+      0% { transform: translateY(-16px) rotate(0deg); opacity: 0; }
+      8% { opacity: 0.9; }
+      92% { opacity: 0.9; }
+      100% { transform: translateY(190px) rotate(340deg); opacity: 0; }
+    }
+    .nav-logo { position: relative; z-index: 1; }
+    .nav-logo img { height: 108px; width: auto; filter: brightness(1.1); }
+    .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; position: relative; z-index: 1; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+      font-weight: 500; transition: color 0.25s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta {
+      background: var(--red); color: #fff !important;
+      padding: 10px 22px; border-radius: 2px;
+      font-weight: 500 !important; letter-spacing: 0.08em !important;
+    }
+    .nav-cta:hover { background: var(--red-light) !important; color: #fff !important; }
+
+    /* Cart Button in Nav */
+    .nav-cart-btn {
+      position: relative; z-index: 1; background: transparent; border: 1px solid rgba(255,255,255,0.35);
+      color: var(--gold); padding: 9px 16px; cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-body); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .nav-cart-btn:hover { border-color: var(--gold); background: rgba(255,255,255,0.08); }
+    .cart-count {
+      background: var(--red); color: #fff; border-radius: 50%;
+      width: 18px; height: 18px; font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      position: absolute; top: -6px; right: -6px;
+      transition: transform 0.2s;
+    }
+    .cart-count.bump { transform: scale(1.4); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 8px 10px;
+      background: var(--black);
+      border: 1px solid rgba(30,115,190,0.6);
+      position: relative; z-index: 1;
+    }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--red); border-radius: 2px; transition: all 0.3s; }
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: var(--black);
+      flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: var(--font-display); font-size: 2rem; color: var(--white); text-decoration: none; transition: color 0.2s; }
+    .mobile-menu a:hover, .mobile-menu a.active { color: var(--gold); }
+    .mobile-close { position: absolute; top: 24px; right: 32px; background: none; border: none; color: var(--white); font-size: 32px; cursor: pointer; }
+
+    /* ── HERO MENU ── */
+    .menu-hero {
+      min-height: 340px;
+      background: var(--deep);
+      display: flex; align-items: flex-end;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      margin-top: 0;
+      padding-top: 132px;
+    }
+    .menu-hero-bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover; object-position: center 40%;
+      opacity: 0.18;
+    }
+    .menu-hero::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, var(--deep) 0%, transparent 60%);
+    }
+    .menu-hero-content {
+      position: relative; z-index: 2;
+      padding: 48px 40px;
+      max-width: 1200px; margin: 0 auto; width: 100%;
+    }
+    .menu-hero-eyebrow {
+      font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--celeste-light); font-weight: 500; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .menu-hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--celeste); }
+    .menu-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 700; line-height: 1.05;
+    }
+    .menu-hero h1 em { font-style: normal; color: var(--red); }
+
+    /* ── STRIP ── */
+    .strip {
+      background: var(--red); padding: 12px 0; overflow: hidden; white-space: nowrap;
+    }
+    .strip-inner { display: inline-flex; gap: 48px; animation: marquee 24s linear infinite; }
+    .strip span { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.85); font-weight: 500; }
+    .strip-dot { color: rgba(255,255,255,0.4); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── LAYOUT ── */
+    .menu-page { background: var(--deep); padding: 60px 0 80px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+    /* ── STICKY TABS ── */
+    .tabs-wrapper {
+      position: sticky; top: 108px; z-index: 50;
+      background: var(--deep);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 40px;
+      margin: 0 -40px 48px;
+      box-shadow: 0 8px 24px 8px var(--deep);
+    }
+    .tabs-wrapper::before,
+    .tabs-wrapper::after {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 56px;
+      pointer-events: none; z-index: 2;
+    }
+    .tabs-wrapper::before { left: 0; background: linear-gradient(to right, var(--deep), transparent); }
+    .tabs-wrapper::after { right: 0; background: linear-gradient(to left, var(--deep), transparent); transition: opacity .3s; }
+    .tabs-hint {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      z-index: 3; pointer-events: none; color: var(--celeste);
+      font-size: 20px; line-height: 1; transition: opacity .3s; animation: hintSlide 1.4s ease-in-out infinite;
+    }
+    @keyframes hintSlide { 0%,100% { transform: translateY(-50%) translateX(0); opacity: .55; } 50% { transform: translateY(-50%) translateX(5px); opacity: 1; } }
+    .tabs-wrapper.at-end .tabs-hint, .tabs-wrapper.at-end::after { opacity: 0; }
+    .menu-tabs { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--red) transparent; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+    .menu-tabs::-webkit-scrollbar { height: 4px; }
+    .menu-tabs::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+    .tab-btn {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--muted); padding: 9px 18px; white-space: nowrap; flex-shrink: 0;
+      font-family: var(--font-body); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--celeste); color: var(--celeste-light); }
+    .tab-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+    /* ── PANELS ── */
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+
+    /* section header inside panel */
+    .panel-header { margin-bottom: 32px; }
+    .panel-header h2 { font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
+    .panel-header p { color: var(--muted); margin-top: 8px; font-size: 14px; }
+
+    /* ── NOTE ── */
+    .menu-note {
+      background: var(--card); border-left: 3px solid var(--gold);
+      padding: 16px 20px; margin-bottom: 32px;
+      font-size: 14px; color: var(--muted); line-height: 1.7;
+    }
+
+    /* ── GRID ── */
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1px; background: var(--border); border: 1px solid var(--border);
+    }
+    .menu-item {
+      background: var(--card); padding: 22px 24px; transition: background 0.2s;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .menu-item:hover { background: #1c1c1c; }
+    .menu-item-top {}
+    .menu-item-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+    .menu-item-name { font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--white); }
+    .menu-item-price { font-size: 13px; color: var(--gold); white-space: nowrap; font-weight: 500; letter-spacing: 0.03em; }
+    .menu-item-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .vg-badge {
+      display: inline-block; background: rgba(80,160,80,0.15);
+      border: 1px solid rgba(80,160,80,0.3); color: #6dbf6d;
+      font-size: 10px; letter-spacing: 0.1em; padding: 2px 7px; margin-right: 6px; vertical-align: middle;
+    }
+
+    /* ── ADD TO CART BUTTON (regular items) ── */
+    .add-to-cart-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: transparent; border: 1px solid var(--red);
+      color: var(--white); padding: 9px 16px;
+      font-family: var(--font-body); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; width: 100%; margin-top: 10px;
+      transition: all 0.2s;
+    }
+    .add-to-cart-btn:hover { background: rgba(30,115,190,0.18); border-color: var(--red-light); }
+    .add-to-cart-btn.added { background: var(--red); border-color: var(--red); color: #fff; }
+    .add-to-cart-btn svg { flex-shrink: 0; }
+
+    /* ── QUANTITY CHIPS (items simples con x5/x10) ── */
+    .qty-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+    .qty-chip {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25);
+      padding: 5px 12px; font-size: 12px; color: var(--gold-light);
+      cursor: pointer; transition: all 0.2s; user-select: none;
+      font-family: var(--font-body);
+    }
+    .qty-chip:hover { background: rgba(30,115,190,0.18); border-color: var(--red-light); color: var(--white); }
+    .qty-chip.selected { border-color: var(--red); background: rgba(30,115,190,0.4); color: #fff; font-weight: 600; }
+
+    /* ── COMBO ── */
+    .combo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; }
+    .combo-item {
+      background: var(--card); border: 1px solid var(--border); padding: 24px 28px;
+      transition: border-color 0.2s; display: flex; flex-direction: column; gap: 0;
+    }
+    .combo-item:hover { border-color: rgba(255,255,255,0.4); }
+    .combo-name { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .combo-prices { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .price-chip {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 12px; font-size: 12px; color: var(--gold-light);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .price-chip:hover { background: rgba(30,115,190,0.18); border-color: var(--red-light); color: var(--white); }
+    .price-chip.selected { background: rgba(30,115,190,0.4); border-color: var(--red); color: #fff; font-weight: 600; }
+    .combo-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; flex: 1; }
+    .combo-add-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: transparent; border: 1px solid var(--red);
+      color: var(--white); padding: 10px 16px;
+      font-family: var(--font-body); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; width: 100%; margin-top: 6px;
+      transition: all 0.2s;
+    }
+    .combo-add-btn:hover { background: rgba(30,115,190,0.18); border-color: var(--red-light); }
+    .combo-add-btn.added { background: var(--red); border-color: var(--red); color: #fff; }
+
+    /* ── SALSAS BOX ── */
+    .salsas-box {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 36px 40px; margin-top: 8px;
+    }
+    .salsas-box h3 { font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 16px; }
+    .salsas-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .salsa-chip {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25);
+      padding: 7px 16px; font-size: 13px; color: var(--gold-light);
+      cursor: pointer; transition: all 0.2s; user-select: none;
+    }
+    .salsa-chip:hover { background: rgba(30,115,190,0.18); border-color: var(--red-light); color: var(--white); }
+    .salsa-chip.selected { border-color: var(--red); background: rgba(30,115,190,0.4); color: #fff; font-weight: 600; }
+    .salsa-chip span { color: var(--gold); font-size: 12px; margin-left: 4px; }
+    .salsas-box h4 { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .salsas-add-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: transparent; border: 1px solid var(--red);
+      color: var(--white); padding: 12px 20px;
+      font-family: var(--font-body); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; margin-top: 20px;
+      transition: all 0.2s;
+    }
+    .salsas-add-btn:hover { background: rgba(30,115,190,0.18); border-color: var(--red-light); }
+
+    /* ── FLOATING CART ── */
+    .cart-drawer {
+      position: fixed; right: 0; top: 0; bottom: 0; z-index: 300;
+      width: 400px; max-width: 100vw;
+      background: #0d0d0d;
+      border-left: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+      box-shadow: -20px 0 60px rgba(0,0,0,0.6);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+
+    .cart-overlay {
+      position: fixed; inset: 0; z-index: 299;
+      background: rgba(0,0,0,0.6);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+    .cart-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 28px 28px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-header h3 { font-family: var(--font-display); font-size: 1.4rem; }
+    .cart-header-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .cart-close-btn {
+      background: none; border: none; color: var(--muted); cursor: pointer;
+      font-size: 24px; line-height: 1; padding: 4px; transition: color 0.2s;
+    }
+    .cart-close-btn:hover { color: var(--white); }
+
+    .cart-items {
+      flex: 1; overflow-y: auto; padding: 20px 28px;
+      min-height: 160px;
+    }
+
+    #cartControlsZone {
+      flex-shrink: 0;
+      overflow-y: auto;
+      max-height: 55vh;
+    }
+    #cartControlsZone::-webkit-scrollbar { width: 3px; }
+    #cartControlsZone::-webkit-scrollbar-track { background: transparent; }
+    #cartControlsZone::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+    .cart-items::-webkit-scrollbar { width: 4px; }
+    .cart-items::-webkit-scrollbar-track { background: transparent; }
+    .cart-items::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .cart-empty {
+      text-align: center; padding: 60px 20px;
+    }
+    .cart-empty-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
+    .cart-empty p { color: var(--muted); font-size: 14px; }
+
+    .cart-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+      animation: slideIn 0.25s ease;
+    }
+    @keyframes slideIn { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }
+
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-name { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+    .cart-item-variant { font-size: 12px; color: var(--muted); }
+
+    .cart-item-qty {
+      display: flex; align-items: center; gap: 8px; margin-top: 8px;
+    }
+    .qty-btn {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--white); width: 26px; height: 26px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 14px; transition: all 0.15s;
+    }
+    .qty-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .qty-val { font-size: 14px; min-width: 20px; text-align: center; }
+
+    .cart-item-remove {
+      background: none; border: none; color: var(--muted);
+      cursor: pointer; font-size: 16px; padding: 2px; line-height: 1;
+      transition: color 0.15s; flex-shrink: 0; margin-top: 2px;
+    }
+    .cart-item-remove:hover { color: var(--red); }
+
+    .cart-footer {
+      padding: 20px 28px 28px;
+      border-top: 1px solid var(--border);
+    }
+    .cart-note-row {
+      margin-bottom: 16px;
+    }
+    .cart-note-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .cart-note-input {
+      width: 100%; background: var(--card); border: 1px solid var(--border);
+      color: var(--white); padding: 10px 14px; font-family: var(--font-body); font-size: 13px;
+      resize: none; height: 64px;
+      transition: border-color 0.2s;
+    }
+    .cart-note-input:focus { outline: none; border-color: rgba(255,255,255,0.5); }
+
+    .cart-checkout-btn {
+      width: 100%; background: var(--red); color: #fff;
+      border: none; padding: 16px; cursor: pointer;
+      font-family: var(--font-body); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .cart-checkout-btn:hover { background: var(--red-light); transform: translateY(-1px); }
+    .cart-checkout-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    /* ── BRANCH MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(0,0,0,0.85);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+      padding: 20px;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal-box {
+      background: #121212; border: 1px solid var(--border);
+      max-width: 500px; width: 100%;
+      padding: 48px 40px;
+      transform: translateY(20px);
+      transition: transform 0.3s;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .modal-overlay.open .modal-box { transform: translateY(0); }
+
+    .modal-eyebrow {
+      font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .modal-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+
+    .modal-box h3 {
+      font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .modal-box p { color: var(--muted); font-size: 14px; margin-bottom: 32px; line-height: 1.6; }
+
+    .branch-options { display: grid; gap: 12px; margin-bottom: 28px; }
+    .branch-option {
+      background: var(--card); border: 2px solid var(--border);
+      padding: 20px 24px; cursor: pointer;
+      transition: all 0.2s; text-align: left;
+      width: 100%;
+    }
+    .branch-option:hover { border-color: rgba(255,255,255,0.5); background: #1c1c1c; }
+    .branch-option.selected { border-color: var(--gold); background: rgba(255,255,255,0.06); }
+    .branch-option-name {
+      font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 4px;
+    }
+    .branch-option-addr { font-size: 13px; color: var(--muted); }
+    .branch-option-check {
+      display: none; width: 20px; height: 20px; border: 1px solid var(--gold);
+      align-items: center; justify-content: center; float: right; margin-top: -6px;
+      color: var(--gold); font-size: 12px;
+    }
+    .branch-option.selected .branch-option-check { display: flex; }
+
+    .modal-confirm-btn {
+      width: 100%; background: var(--green); color: #fff;
+      border: none; padding: 16px; cursor: pointer;
+      font-family: var(--font-body); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .modal-confirm-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .modal-confirm-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    .modal-cancel { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 13px; width: 100%; margin-top: 12px; padding: 8px; transition: color 0.2s; }
+    .modal-cancel:hover { color: var(--white); }
+
+    /* ── CTA PEDIDO ── */
+    .cta-pedido {
+      background: var(--red); padding: 60px 0; margin-top: 60px;
+      position: relative; overflow: hidden;
+    }
+    .cta-pedido::before {
+      content: 'KATSU'; position: absolute; right: -20px; top: 50%; transform: translateY(-50%);
+      font-family: var(--font-display); font-size: 160px; font-weight: 800;
+      color: rgba(0,0,0,0.12); line-height: 1; pointer-events: none;
+    }
+    .cta-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+    .cta-inner h2 { font-family: var(--font-display); font-size: 2.2rem; color: #fff; font-weight: 700; }
+    .cta-inner p { color: rgba(255,255,255,0.8); margin-top: 6px; }
+    .cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-white { background: #fff; color: var(--red); padding: 14px 32px; font-family: var(--font-body); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; border: none; cursor: pointer; text-decoration: none; display: inline-block; transition: transform 0.2s, box-shadow 0.2s; }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .btn-dark-outline { background: transparent; color: #fff; padding: 13px 32px; border: 2px solid rgba(255,255,255,0.5); font-family: var(--font-body); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; transition: border-color 0.2s, transform 0.2s; }
+    .btn-dark-outline:hover { border-color: #fff; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer { background: #070707; border-top: 1px solid var(--border); padding: 40px 0 28px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-logo img { height: 72px; filter: brightness(0.8); }
+    .footer-copy { color: var(--muted); font-size: 13px; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--white); }
+
+    /* ── FADE IN ── */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── PROMO POPUP MODAL ── */
+    .promo-modal-overlay {
+      position: fixed; inset: 0; z-index: 600;
+      background: rgba(0,0,0,0.88);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.4s;
+    }
+    .promo-modal-overlay.open { opacity: 1; pointer-events: all; }
+    .promo-modal-box {
+      background: #0f0f0f;
+      border: 1px solid rgba(255,255,255,0.25);
+      max-width: 620px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      position: relative;
+      transform: translateY(24px) scale(0.97);
+      transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    .promo-modal-overlay.open .promo-modal-box { transform: translateY(0) scale(1); }
+    .promo-modal-header {
+      background: var(--red);
+      padding: 28px 36px 22px;
+      position: relative;
+    }
+    .promo-modal-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.8rem; font-weight: 800;
+      color: #fff; margin-bottom: 4px;
+    }
+    .promo-modal-header p { color: rgba(255,255,255,0.8); font-size: 13px; }
+    .promo-modal-close {
+      position: absolute; top: 16px; right: 20px;
+      background: rgba(0,0,0,0.2); border: none; color: #fff;
+      width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; cursor: pointer; border-radius: 50%;
+      transition: background 0.2s;
+    }
+    .promo-modal-close:hover { background: rgba(0,0,0,0.4); }
+    .promo-modal-body { padding: 28px 36px 32px; }
+    .promo-turno {
+      margin-bottom: 28px;
+    }
+    .promo-turno:last-child { margin-bottom: 0; }
+    .promo-turno-title {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .promo-turno-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .promo-turno-icon.mediodia { background: rgba(255,200,80,0.15); border: 1px solid rgba(255,200,80,0.3); }
+    .promo-turno-icon.noche { background: rgba(100,100,200,0.15); border: 1px solid rgba(100,100,200,0.3); }
+    .promo-turno-label { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; }
+    .promo-turno-hours { font-size: 12px; color: var(--muted); margin-top: 2px; letter-spacing: 0.05em; }
+    .promo-divider {
+      border: none; border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+    .promo-list { display: flex; flex-direction: column; gap: 8px; }
+    .promo-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 12px 16px; gap: 12px;
+    }
+    .promo-row-left { display: flex; flex-direction: column; }
+    .promo-row-type { font-size: 13px; font-weight: 600; color: var(--white); }
+    .promo-row-days { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .promo-row-pct {
+      font-family: var(--font-display); font-size: 1.5rem; font-weight: 800;
+      color: var(--gold); white-space: nowrap;
+    }
+    .promo-cash-note {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.2);
+      padding: 10px 14px; margin-top: 12px;
+      font-size: 12px; color: var(--gold-light);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .promo-modal-cta {
+      width: 100%; background: var(--gold); color: var(--black);
+      border: none; padding: 15px; cursor: pointer;
+      font-family: var(--font-body); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 20px;
+    }
+    .promo-modal-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ── PAYMENT METHOD SELECTOR IN CART ── */
+    .cart-payment-row {
+      padding: 16px 28px;
+      border-top: 1px solid var(--border);
+      background: #0d0d0d;
+    }
+    .cart-payment-label {
+      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 10px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .payment-methods { display: flex; gap: 6px; flex-wrap: wrap; }
+    .payment-btn {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); padding: 8px 14px;
+      font-family: var(--font-body); font-size: 12px; letter-spacing: 0.06em;
+      cursor: pointer; transition: all 0.2s;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .payment-btn:hover { border-color: rgba(255,255,255,0.4); color: var(--white); }
+    .payment-btn.selected { border-color: var(--gold); background: rgba(255,255,255,0.1); color: var(--gold); font-weight: 600; }
+    .payment-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .payment-btn:disabled:hover { border-color: var(--border); color: var(--muted); }
+
+    .payment-card-notice {
+      margin-top: 10px; padding: 10px 14px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.25);
+      color: var(--gold-light); font-size: 12px; line-height: 1.5;
+    }
+    .payment-card-disabled-notice {
+      margin-top: 10px; padding: 10px 14px;
+      background: rgba(30,115,190,0.08); border: 1px solid rgba(30,115,190,0.25);
+      color: #8ec3ea; font-size: 12px; line-height: 1.5;
+    }
+
+    /* ── DELIVERY TYPE SELECTOR ── */
+    .cart-delivery-row {
+      padding: 0 28px 16px;
+      background: #0d0d0d;
+    }
+    .cart-delivery-label {
+      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 10px;
+    }
+    .delivery-methods { display: flex; gap: 6px; flex-wrap: wrap; }
+    .delivery-btn {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); padding: 8px 14px;
+      font-family: var(--font-body); font-size: 12px; letter-spacing: 0.06em;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .delivery-btn:hover { border-color: rgba(30,115,190,0.4); color: var(--white); }
+    .delivery-btn.selected { border-color: var(--red); background: rgba(30,115,190,0.1); color: #5fa8e0; font-weight: 600; }
+
+    /* ── DISCOUNT DISPLAY IN CART ── */
+    .cart-discount-row {
+      display: none;
+      padding: 12px 28px;
+      background: rgba(25,80,25,0.15);
+      border-top: 1px solid rgba(37,211,102,0.2);
+    }
+    .cart-discount-row.visible { display: block; }
+    .cart-discount-inner {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .cart-discount-label { font-size: 12px; color: #4cbe7a; }
+    .cart-discount-amount { font-size: 14px; font-weight: 700; color: #4cbe7a; }
+    .cart-discount-info { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    /* ── CUSTOMER INFO IN MODAL ── */
+    .customer-info-section {
+      margin-bottom: 24px;
+    }
+    .customer-info-title {
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .customer-info-title::before { content: ''; display: block; width: 20px; height: 1px; background: var(--gold); }
+    .customer-field { margin-bottom: 12px; }
+    .customer-field label {
+      display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 5px;
+    }
+    .customer-field input {
+      width: 100%; background: var(--card); border: 1px solid var(--border);
+      color: var(--white); padding: 10px 14px;
+      font-family: var(--font-body); font-size: 13px;
+      transition: border-color 0.2s; outline: none;
+    }
+    .customer-field input:focus { border-color: rgba(255,255,255,0.5); }
+    .customer-field input.error { border-color: var(--red); }
+    .modal-section-divider {
+      border: none; border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+
+    /* ── SUGGEST CHIPS ── */
+    .suggest-chip {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+      color: var(--gold-light); padding: 6px 13px;
+      font-family: var(--font-body); font-size: 12px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .suggest-chip:hover { background: rgba(255,255,255,0.2); border-color: var(--gold); }
+    .suggest-chip.added { background: rgba(37,211,102,0.15); border-color: rgba(37,211,102,0.5); color: #4cd96e; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: #1a1a1a; border: 1px solid rgba(255,255,255,0.4);
+      color: var(--white); padding: 12px 22px;
+      font-size: 13px; z-index: 400;
+      transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+      pointer-events: none; white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Mobile cart button (between logo and hamburger) */
+    .mobile-cart-btn {
+      display: none;
+      align-items: center; gap: 7px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.4);
+      color: var(--gold);
+      padding: 8px 12px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      position: relative; z-index: 1;
+      transition: all 0.2s;
+    }
+    .mobile-cart-btn:hover { border-color: var(--gold); background: rgba(255,255,255,0.08); }
+    .mobile-cart-total {
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .mobile-cart-count {
+      background: var(--red);
+      color: #fff;
+      border-radius: 50%;
+      width: 18px; height: 18px;
+      font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 6px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-cart-btn { display: flex; }
+      .container { padding: 0 20px; }
+      .menu-hero-content { padding: 32px 20px; text-align: center; }
+      .menu-hero-eyebrow { justify-content: center; }
+      .menu-hero-eyebrow::before { display: none; }
+      .tabs-wrapper { top: 100px; margin: 0 -20px 16px; padding: 16px 20px; box-shadow: 0 8px 24px 8px var(--deep); }
+      .menu-tabs { justify-content: flex-start; }
+      .combo-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-page { padding-top: 0; }
+      .panel-header { text-align: center; }
+      .salsas-box { padding: 24px 20px; text-align: center; }
+      .salsas-row { justify-content: center; }
+      .cta-inner { flex-direction: column; align-items: center; text-align: center; }
+      .cta-actions { justify-content: center; }
+      .footer-inner { flex-direction: column; align-items: center; text-align: center; }
+      .footer-links { justify-content: center; }
+      .modal-box {
+        padding: 28px 20px;
+        max-height: 95vh;
+        width: calc(100% - 16px);
+      }
+      .modal-overlay { padding: 8px; align-items: flex-end; }
+
+      /* ── MOBILE CART: two-panel layout ──
+         Top panel: items list with its own scroll
+         Bottom panel: controls always visible
+      ── */
+      .cart-drawer {
+        width: 100vw;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Header: compact */
+      .cart-header {
+        padding: 16px 18px 14px;
+        flex-shrink: 0;
+      }
+      .cart-header h3 { font-size: 1.3rem; }
+      .cart-header-sub { font-size: 12px; }
+      .cart-close-btn { font-size: 26px; padding: 4px 8px; }
+
+      /* Items zone: takes up top ~45% of the screen, scrolls on its own */
+      .cart-items {
+        flex: 0 0 auto;
+        height: 38vh;
+        min-height: 160px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 10px 18px;
+        border-bottom: 2px solid rgba(255,255,255,0.25);
+        background: #0d0d0d;
+      }
+
+      /* Each item: clear, readable */
+      .cart-item {
+        padding: 13px 0;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .cart-item-info { flex: 1; }
+      .cart-item-name {
+        font-size: 15px;
+        margin-bottom: 3px;
+        line-height: 1.3;
+      }
+      .cart-item-variant {
+        font-size: 13px;
+        color: var(--gold-light);
+        font-weight: 500;
+      }
+      .cart-item-qty {
+        margin-top: 8px;
+        gap: 10px;
+      }
+      .qty-btn {
+        width: 32px; height: 32px;
+        font-size: 16px;
+      }
+      .qty-val { font-size: 15px; }
+      .cart-item-remove {
+        font-size: 20px;
+        padding: 4px 6px;
+        margin-top: 0;
+      }
+
+      /* Controls zone: scrollable, sits below the items */
+      #cartControlsZone {
+        flex: 1;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        display: flex;
+        flex-direction: column;
+      }
+
+      #cartTotalRow {
+        flex-shrink: 0;
+        padding: 12px 18px !important;
+      }
+      #cartTotalRow > div > span:first-child { font-size: 11px !important; }
+      #cartTotalDisplay { font-size: 1.35rem !important; }
+      #cartTotalRow p { display: none; } /* hide the fine print to save space */
+
+      .cart-payment-row {
+        flex-shrink: 0;
+        padding: 12px 18px 8px;
+      }
+      .cart-payment-label { font-size: 11px; margin-bottom: 8px; }
+      .payment-methods { gap: 6px; }
+      .payment-btn {
+        flex: 1;
+        padding: 9px 8px;
+        font-size: 12px;
+        flex-direction: row !important;
+        justify-content: center;
+        min-height: 40px;
+      }
+
+      .cart-delivery-row {
+        flex-shrink: 0;
+        padding: 8px 18px 12px;
+      }
+      .cart-delivery-label { font-size: 11px; margin-bottom: 8px; }
+      .delivery-methods { gap: 6px; }
+      .delivery-btn {
+        flex: 1;
+        padding: 9px 8px;
+        font-size: 12px;
+        min-height: 40px;
+        text-align: center;
+      }
+
+      .cart-discount-row { padding: 10px 18px; }
+      .cart-discount-label { font-size: 12px; }
+      .cart-discount-amount { font-size: 14px; }
+      #cartTotalFinal { font-size: 1.15rem !important; }
+
+      .cart-footer {
+        flex-shrink: 0;
+        padding: 10px 18px 16px;
+        border-top: 1px solid var(--border);
+      }
+      .cart-note-row { margin-bottom: 10px; }
+      .cart-note-input { height: 52px; font-size: 13px; }
+      .cart-checkout-btn {
+        padding: 16px;
+        font-size: 13px;
+        min-height: 50px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu-tabs { gap: 4px; }
+      .tab-btn { padding: 8px 11px; font-size: 11px; }
+      .menu-hero h1 { font-size: 2.2rem; }
+      .price-chip { font-size: 11px; padding: 4px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-confetti" aria-hidden="true">
+      <i style="left:63.0%; width:6px; height:10px; animation-duration:2.46s; animation-delay:-3.26s;"></i>
+      <i style="left:10.9%; width:8px; height:13px; animation-duration:4.18s; animation-delay:-2.05s;"></i>
+      <i style="left:10.1%; width:6px; height:12px; animation-duration:2.96s; animation-delay:-1.79s;"></i>
+      <i style="left:69.0%; width:7px; height:15px; animation-duration:3.41s; animation-delay:-2.48s;"></i>
+      <i style="left:1.6%; width:7px; height:12px; animation-duration:4.33s; animation-delay:-1.36s;"></i>
+      <i style="left:21.9%; width:8px; height:13px; animation-duration:4.23s; animation-delay:-4.04s;"></i>
+      <i style="left:83.2%; width:8px; height:15px; animation-duration:3.85s; animation-delay:-0.87s;"></i>
+      <i style="left:95.4%; width:7px; height:14px; animation-duration:3.31s; animation-delay:-2.02s;"></i>
+      <i style="left:69.3%; width:7px; height:15px; animation-duration:2.51s; animation-delay:-3.47s;"></i>
+      <i style="left:84.0%; width:8px; height:16px; animation-duration:4.48s; animation-delay:-2.79s;"></i>
+      <i style="left:36.4%; width:7px; height:14px; animation-duration:3.29s; animation-delay:-3.56s;"></i>
+      <i style="left:67.3%; width:6px; height:10px; animation-duration:2.57s; animation-delay:-1.64s;"></i>
+      <i style="left:37.8%; width:6px; height:12px; animation-duration:4.77s; animation-delay:-1.62s;"></i>
+      <i style="left:82.8%; width:5px; height:10px; animation-duration:4.26s; animation-delay:-3.47s;"></i>
+      <i style="left:39.9%; width:7px; height:12px; animation-duration:2.56s; animation-delay:-0.39s;"></i>
+      <i style="left:49.4%; width:6px; height:11px; animation-duration:4.52s; animation-delay:-1.61s;"></i>
+      <i style="left:24.9%; width:8px; height:17px; animation-duration:3.75s; animation-delay:-3.32s;"></i>
+      <i style="left:39.7%; width:8px; height:13px; animation-duration:2.93s; animation-delay:-0.01s;"></i>
+      <i style="left:5.6%; width:8px; height:16px; animation-duration:2.66s; animation-delay:-1.68s;"></i>
+      <i style="left:38.3%; width:7px; height:15px; animation-duration:3.83s; animation-delay:-2.39s;"></i>
+      <i style="left:84.5%; width:7px; height:14px; animation-duration:2.43s; animation-delay:-1.26s;"></i>
+      <i style="left:34.0%; width:5px; height:11px; animation-duration:3.1s; animation-delay:-3.79s;"></i>
+      <i style="left:86.0%; width:6px; height:11px; animation-duration:3.03s; animation-delay:-2.25s;"></i>
+      <i style="left:11.3%; width:6px; height:10px; animation-duration:3.9s; animation-delay:-0.71s;"></i>
+      <i style="left:75.0%; width:5px; height:10px; animation-duration:3.69s; animation-delay:-1.0s;"></i>
+      <i style="left:48.4%; width:7px; height:12px; animation-duration:2.67s; animation-delay:-2.87s;"></i>
+  </div>
+  <a href="index.html" class="nav-logo"><img src="sushikatsu_img/logocuadrado1.webp" alt="Sushi Katsu" /></a>
+  <ul class="nav-links">
+    <li><a href="index.html#nosotros">Nosotros</a></li>
+    <li><a href="index.html#galeria">Galería</a></li>
+    <li><a href="menu.html" class="active">Menú</a></li>
+    <li><a href="index.html#locales">Locales</a></li>
+    <li><a href="index.html#contacto">Contacto</a></li>
+    <li>
+      <button class="nav-cart-btn" onclick="toggleCart()" aria-label="Ver carrito">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Pedido
+        <span class="cart-count" id="cartCount" style="display:none">0</span>
+      </button>
+    </li>
+    <li><a href="tel:+5491150423370" class="nav-cta">Pedir ahora</a></li>
+  </ul>
+  <button class="mobile-cart-btn" id="mobileCartBtn" onclick="toggleCart()" aria-label="Ver carrito">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+    <span class="mobile-cart-total" id="mobileCartTotal" style="display:none">$0</span>
+    <span class="mobile-cart-count" id="mobileCartCount" style="display:none">0</span>
+  </button>
+  <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Cerrar">×</button>
+  <a href="index.html#nosotros" onclick="closeMobile()">Nosotros</a>
+  <a href="index.html#galeria" onclick="closeMobile()">Galería</a>
+  <a href="menu.html" class="active" onclick="closeMobile()">Menú</a>
+  <a href="index.html#locales" onclick="closeMobile()">Locales</a>
+  <a href="index.html#contacto" onclick="closeMobile()">Contacto</a>
+</div>
+
+<!-- HERO -->
+<div class="menu-hero">
+  <img class="menu-hero-bg" src="sushikatsu_img/roll.webp" alt="Sushi Katsu menú" />
+  <div class="menu-hero-content">
+    <div class="menu-hero-eyebrow">Sushi Katsu</div>
+    <h1>Nuestro <em>menú</em></h1>
+  </div>
+</div>
+
+<!-- STRIP -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-inner">
+    <span>COMBINADOS</span><span class="strip-dot">✦</span>
+    <span>ROLLS ARTESANALES</span><span class="strip-dot">✦</span>
+    <span>NIGUIRIS</span><span class="strip-dot">✦</span>
+    <span>SASHIMIS</span><span class="strip-dot">✦</span>
+    <span>TEMAKIS</span><span class="strip-dot">✦</span>
+    <span>GEISHAS</span><span class="strip-dot">✦</span>
+    <span>PLATOS CALIENTES</span><span class="strip-dot">✦</span>
+    <span>COMBINADOS</span><span class="strip-dot">✦</span>
+    <span>ROLLS ARTESANALES</span><span class="strip-dot">✦</span>
+    <span>NIGUIRIS</span><span class="strip-dot">✦</span>
+    <span>SASHIMIS</span><span class="strip-dot">✦</span>
+    <span>TEMAKIS</span><span class="strip-dot">✦</span>
+    <span>GEISHAS</span><span class="strip-dot">✦</span>
+    <span>PLATOS CALIENTES</span><span class="strip-dot">✦</span>
+  </div>
+</div>
+
+<!-- MENÚ -->
+<div class="menu-page">
+  <div class="container">
+
+    <!-- TABS STICKY -->
+    <div class="tabs-wrapper">
+      <div class="menu-tabs" role="tablist">
+        <button class="tab-btn active" onclick="showTab('combinados', this)" role="tab">Combinados</button>
+        <button class="tab-btn" onclick="showTab('entradas', this)" role="tab">Entradas</button>
+        <button class="tab-btn" onclick="showTab('rolls-trad', this)" role="tab">Rolls Tradicionales</button>
+        <button class="tab-btn" onclick="showTab('rolls-esp', this)" role="tab">Rolls Especiales</button>
+        <button class="tab-btn" onclick="showTab('rolls-veg', this)" role="tab">Vegetarianos</button>
+        <button class="tab-btn" onclick="showTab('rolls-tibios', this)" role="tab">Rolls Tibios</button>
+        <button class="tab-btn" onclick="showTab('niguiris', this)" role="tab">Niguiris</button>
+        <button class="tab-btn" onclick="showTab('sashimis', this)" role="tab">Sashimis</button>
+        <button class="tab-btn" onclick="showTab('temakis', this)" role="tab">Temakis</button>
+        <button class="tab-btn" onclick="showTab('geishas', this)" role="tab">Geishas</button>
+        <button class="tab-btn" onclick="showTab('calientes', this)" role="tab">Platos Calientes</button>
+        <button class="tab-btn" onclick="showTab('salsas', this)" role="tab">Salsas &amp; Extras</button>
+      </div>
+      <span class="tabs-hint" aria-hidden="true">›</span>
+    </div>
+
+    <!-- COMBINADOS -->
+    <div class="menu-panel active fade-in" id="tab-combinados">
+      <div class="panel-header">
+        <h2>Combinados</h2>
+        <p>La forma perfecta de probar un poco de todo.</p>
+      </div>
+      <div class="menu-note">
+        En todos los combinados se incluye 1 par de palitos y 1 blíster de salsa de soja cada 15 piezas. Las piezas de los combinados no se pueden modificar. <strong>Seleccioná la cantidad de piezas antes de agregar al pedido.</strong>
+      </div>
+      <div class="combo-grid">
+
+        <div class="combo-item">
+          <div class="combo-name">Tokio</div>
+          <div class="combo-prices" data-combo="Tokio">
+            <span class="price-chip" data-price="27700" onclick="selectComboSize(this)">15 pzas. $27.700</span>
+            <span class="price-chip" data-price="36900" onclick="selectComboSize(this)">20 pzas. $36.900</span>
+            <span class="price-chip" data-price="54300" onclick="selectComboSize(this)">30 pzas. $54.300</span>
+            <span class="price-chip" data-price="79800" onclick="selectComboSize(this)">45 pzas. $79.800</span>
+            <span class="price-chip" data-price="105800" onclick="selectComboSize(this)">60 pzas. $105.800</span>
+          </div>
+          <p class="combo-desc">Piezas con kanikama, salmón cocido y salmón fresco. Incluye: niguiris de salmón patagónica, philadelphia, new york, california, california cheese, grill rolls, makis de kanikama y fell roll.</p>
+          <button class="combo-add-btn" onclick="addComboToCart(this, 'Tokio')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar al pedido
+          </button>
+        </div>
+
+        <div class="combo-item">
+          <div class="combo-name">Okinawa</div>
+          <div class="combo-prices" data-combo="Okinawa">
+            <span class="price-chip" data-price="30700" onclick="selectComboSize(this)">15 pzas. $30.700</span>
+            <span class="price-chip" data-price="41000" onclick="selectComboSize(this)">20 pzas. $41.000</span>
+            <span class="price-chip" data-price="60500" onclick="selectComboSize(this)">30 pzas. $60.500</span>
+            <span class="price-chip" data-price="89700" onclick="selectComboSize(this)">45 pzas. $89.700</span>
+            <span class="price-chip" data-price="118400" onclick="selectComboSize(this)">60 pzas. $118.400</span>
+          </div>
+          <p class="combo-desc">Para los amantes del salmón fresco. Incluye: miami, phila, new york, niguiris, makis, rolls sensación y tartar.</p>
+          <button class="combo-add-btn" onclick="addComboToCart(this, 'Okinawa')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar al pedido
+          </button>
+        </div>
+
+        <div class="combo-item">
+          <div class="combo-name">Sake</div>
+          <div class="combo-prices" data-combo="Sake">
+            <span class="price-chip" data-price="33300" onclick="selectComboSize(this)">15 pzas. $33.300</span>
+            <span class="price-chip" data-price="43800" onclick="selectComboSize(this)">20 pzas. $43.800</span>
+            <span class="price-chip" data-price="65400" onclick="selectComboSize(this)">30 pzas. $65.400</span>
+            <span class="price-chip" data-price="96400" onclick="selectComboSize(this)">45 pzas. $96.400</span>
+            <span class="price-chip" data-price="127300" onclick="selectComboSize(this)">60 pzas. $127.300</span>
+          </div>
+          <p class="combo-desc">Solo piezas premium de salmón. Incluye: philadelphia, sashimis, avocados, niguiris, new york y makis.</p>
+          <button class="combo-add-btn" onclick="addComboToCart(this, 'Sake')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar al pedido
+          </button>
+        </div>
+
+        <div class="combo-item">
+          <div class="combo-name">Katsu</div>
+          <div class="combo-prices" data-combo="Katsu">
+            <span class="price-chip" data-price="32900" onclick="selectComboSize(this)">15 pzas. $32.900</span>
+            <span class="price-chip" data-price="43400" onclick="selectComboSize(this)">20 pzas. $43.400</span>
+            <span class="price-chip" data-price="63300" onclick="selectComboSize(this)">30 pzas. $63.300</span>
+            <span class="price-chip" data-price="93800" onclick="selectComboSize(this)">45 pzas. $93.800</span>
+            <span class="price-chip" data-price="124500" onclick="selectComboSize(this)">60 pzas. $124.500</span>
+          </div>
+          <p class="combo-desc">Salmón fresco y langostinos con el nuevo Umai Roll. Incluye: anaki, coronado, philadelphia, umai, niguiris de salmón y roll de langostinos.</p>
+          <button class="combo-add-btn" onclick="addComboToCart(this, 'Katsu')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar al pedido
+          </button>
+        </div>
+
+        <div class="combo-item">
+          <div class="combo-name">Osaka</div>
+          <div class="combo-prices" data-combo="Osaka">
+            <span class="price-chip" data-price="35600" onclick="selectComboSize(this)">15 pzas. $35.600</span>
+            <span class="price-chip" data-price="47000" onclick="selectComboSize(this)">20 pzas. $47.000</span>
+            <span class="price-chip" data-price="70000" onclick="selectComboSize(this)">30 pzas. $70.000</span>
+            <span class="price-chip" data-price="102700" onclick="selectComboSize(this)">45 pzas. $102.700</span>
+            <span class="price-chip" data-price="135700" onclick="selectComboSize(this)">60 pzas. $135.700</span>
+          </div>
+          <p class="combo-desc">Lo más selecto: salmón fresco, salmón ahumado, langostinos y calentitos con el nuevo Ebi Roll. Incluye: philadelphia, geishas de salmón, roll fried, roll de langostinos, ebi roll, niguiris de langostinos y boston.</p>
+          <button class="combo-add-btn" onclick="addComboToCart(this, 'Osaka')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar al pedido
+          </button>
+        </div>
+
+        <div class="combo-item">
+          <div class="combo-name">Furai</div>
+          <div class="combo-prices" data-combo="Furai">
+            <span class="price-chip" data-price="30000" onclick="selectComboSize(this)">12 pzas. $30.000</span>
+            <span class="price-chip" data-price="57000" onclick="selectComboSize(this)">24 pzas. $57.000</span>
+            <span class="price-chip" data-price="110000" onclick="selectComboSize(this)">48 pzas. $110.000</span>
+          </div>
+          <p class="combo-desc">Rolls tibios con salmón fresco y langostinos. Incluye: fried, hot, milano y phila hot.</p>
+          <button class="combo-add-btn" onclick="addComboToCart(this, 'Furai')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar al pedido
+          </button>
+        </div>
+
+        <div class="combo-item">
+          <div class="combo-name">Crazy</div>
+          <div class="combo-prices" data-combo="Crazy">
+            <span class="price-chip" data-price="48000" onclick="selectComboSize(this)">26 pzas. $48.000</span>
+          </div>
+          <p class="combo-desc">Combinado de rolls con salmón fresco, langostinos y phila hot. Incluye: anaki, california cheese, california, phila, new york, tamago, bs. as. y phila hot.</p>
+          <button class="combo-add-btn" onclick="addComboToCart(this, 'Crazy')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar al pedido
+          </button>
+        </div>
+
+        <div class="combo-item">
+          <div class="combo-name">Veggie <span class="vg-badge">VG</span></div>
+          <div class="combo-prices" data-combo="Veggie">
+            <span class="price-chip" data-price="28000" onclick="selectComboSize(this)">16 pzas. $28.000</span>
+          </div>
+          <p class="combo-desc">4 vegetarianos · 4 cucumber · 4 nasu · 4 nuevo sol.</p>
+          <button class="combo-add-btn" onclick="addComboToCart(this, 'Veggie')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar al pedido
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ENTRADAS -->
+    <div class="menu-panel fade-in" id="tab-entradas">
+      <div class="panel-header"><h2>Entradas</h2><p>Para abrir el apetito.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Bastoncitos de pollo</span></div><p class="menu-item-desc">Clásicas nuggets de pollo con salsa de mostaza japonesa.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $9.500" onclick="selectQtyChip(this)">x5 $9.500</div><div class="qty-chip" data-label="x10 $16.000" onclick="selectQtyChip(this)">x10 $16.000</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Bastoncitos de pollo')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Langostinos Crispy</span></div><p class="menu-item-desc">Langostinos rebozados en panko con salsa tonkatsu.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $12.000" onclick="selectQtyChip(this)">x5 $12.000</div><div class="qty-chip" data-label="x10 $19.000" onclick="selectQtyChip(this)">x10 $19.000</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Langostinos Crispy')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Arrolladitos Primavera</span></div><p class="menu-item-desc">4 empanaditas de carne.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $12.500" onclick="selectQtyChip(this)">x5 $12.500</div><div class="qty-chip" data-label="x10 $22.300" onclick="selectQtyChip(this)">x10 $22.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Philadelphia')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Rabas</span></div><p class="menu-item-desc">Clásicos aros de calamar fritos con limón. Provenzal +$500.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $12.500" onclick="selectQtyChip(this)">x5 $12.500</div><div class="qty-chip" data-label="x10 $22.300" onclick="selectQtyChip(this)">x10 $22.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Philadelphia')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Wonton</span></div><p class="menu-item-desc">5 mini empanaditas de salmón con mozzarella y salsa teriyaki.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $12.500" onclick="selectQtyChip(this)">x5 $12.500</div><div class="qty-chip" data-label="x10 $22.300" onclick="selectQtyChip(this)">x10 $22.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Philadelphia')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name"><span class="vg-badge">VG</span>Wonton Verde Vegetariano</span></div><p class="menu-item-desc">5 mini empanaditas de verduritas salteadas con salsa agridulce y muzzarella.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $12.500" onclick="selectQtyChip(this)">x5 $12.500</div><div class="qty-chip" data-label="x10 $22.300" onclick="selectQtyChip(this)">x10 $22.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Philadelphia')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Brochettes</span></div><p class="menu-item-desc">2 palillos de pollo, carne, cerdo, verduras agridulces con arroz blanco al vapor y sésamo.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $12.500" onclick="selectQtyChip(this)">x5 $12.500</div><div class="qty-chip" data-label="x10 $22.300" onclick="selectQtyChip(this)">x10 $22.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Philadelphia')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+      </div>
+    </div>
+
+    <!-- ROLLS TRADICIONALES -->
+    <div class="menu-panel fade-in" id="tab-rolls-trad">
+      <div class="panel-header"><h2>Rolls Tradicionales</h2><p>Los clásicos de siempre.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Philadelphia</span></div><p class="menu-item-desc">Salmón fresco, phila.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $12.500" onclick="selectQtyChip(this)">x5 $12.500</div><div class="qty-chip" data-label="x10 $22.300" onclick="selectQtyChip(this)">x10 $22.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Philadelphia')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">New York</span></div><p class="menu-item-desc">Salmón fresco, palta.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $12.500" onclick="selectQtyChip(this)">x5 $12.500</div><div class="qty-chip" data-label="x10 $22.300" onclick="selectQtyChip(this)">x10 $22.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll New York')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Tuna</span></div><p class="menu-item-desc">Atún, verdeo, mayonesa.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $12.500" onclick="selectQtyChip(this)">x5 $12.500</div><div class="qty-chip" data-label="x10 $22.300" onclick="selectQtyChip(this)">x10 $22.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Tuna')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Miami</span></div><p class="menu-item-desc">Salmón fresco, phila, palta.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $12.500" onclick="selectQtyChip(this)">x5 $12.500</div><div class="qty-chip" data-label="x10 $22.300" onclick="selectQtyChip(this)">x10 $22.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Miami')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Skin</span></div><p class="menu-item-desc">Piel de salmón agridulce, phila.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $12.500" onclick="selectQtyChip(this)">x5 $12.500</div><div class="qty-chip" data-label="x10 $22.300" onclick="selectQtyChip(this)">x10 $22.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Skin')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">California</span></div><p class="menu-item-desc">Kanikama, palta.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $12.500" onclick="selectQtyChip(this)">x5 $12.500</div><div class="qty-chip" data-label="x10 $22.300" onclick="selectQtyChip(this)">x10 $22.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll California')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">California Cheese</span></div><p class="menu-item-desc">Kanikama, phila.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $12.500" onclick="selectQtyChip(this)">x5 $12.500</div><div class="qty-chip" data-label="x10 $22.300" onclick="selectQtyChip(this)">x10 $22.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll California Cheese')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Grill</span></div><p class="menu-item-desc">Salmón grillado, verdeo.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $12.500" onclick="selectQtyChip(this)">x5 $12.500</div><div class="qty-chip" data-label="x10 $22.300" onclick="selectQtyChip(this)">x10 $22.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Grill')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Crunch</span></div><p class="menu-item-desc">Salmón grillado con miel, cubierto con batatas fritas y sésamo.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $12.500" onclick="selectQtyChip(this)">x5 $12.500</div><div class="qty-chip" data-label="x10 $22.300" onclick="selectQtyChip(this)">x10 $22.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Crunch')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+      </div>
+    </div>
+
+    <!-- ROLLS ESPECIALES -->
+    <div class="menu-panel fade-in" id="tab-rolls-esp">
+      <div class="panel-header"><h2>Rolls Especiales</h2><p>Combinaciones únicas que nos destacan.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Ebi</span></div><p class="menu-item-desc">Langostinos, salmón ahumado, phila, lluvia de batatas fritas y salsa de maracuyá.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Ebi')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Coronado Roll</span></div><p class="menu-item-desc">Langostinos, phila, tamago, coronado con praliné de nuez.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Coronado Roll')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Pasión Maracuyá</span></div><p class="menu-item-desc">Salmón fresco, langostinos rebozados fritos, phila y salsa de miel de maracuyá.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Pasión Maracuyá')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Mango Roll</span></div><p class="menu-item-desc">Salmón fresco, phila, mango.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Mango Roll')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Pirámide</span></div><p class="menu-item-desc">Piel de salmón grillado agridulce, phila, verdeo, salsa buenos aires.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Pirámide')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Mississippi</span></div><p class="menu-item-desc">Salmón fresco por fuera, phila, palta.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Mississippi')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Feel</span></div><p class="menu-item-desc">Tamago por fuera, kanikama, phila, praliné, salsa buenos aires.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Feel')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Tamago</span></div><p class="menu-item-desc">Tamago por fuera, salmón fresco, phila, durazno.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Tamago')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Anaki</span></div><p class="menu-item-desc">Palta por fuera, salmón fresco, phila.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Anaki')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Langostinos</span></div><p class="menu-item-desc">Langostinos, phila, palta.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Langostinos')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Buenos Aires</span></div><p class="menu-item-desc">Salmón fresco por fuera, langostinos, phila y salsa buenos aires.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Buenos Aires')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Sweet</span></div><p class="menu-item-desc">Salmón, phila, palta, durazno y salsa de maracuyá.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Sweet')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Boston</span></div><p class="menu-item-desc">Salmón ahumado, phila, palta.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Boston')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Futurama</span></div><p class="menu-item-desc">Langostinos rebozados, palta, salsa de miel y mostaza.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Futurama')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Sake Tempura</span></div><p class="menu-item-desc">Salmón fresco tempura, palta.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Sake Tempura')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Jalisco</span></div><p class="menu-item-desc">Salmón fresco, phila, coronado con guacamole.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Jalisco')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Sensación</span></div><p class="menu-item-desc">Salmón fresco y phila envuelto en tamago sin alga.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Sensación')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Tartar</span></div><p class="menu-item-desc">Phila, palta, cubierto con tartar de salmón fresco.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Tartar')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Umai</span></div><p class="menu-item-desc">Langostinos rebozados fritos, phila, batatas fritas y salsa tonkatsu.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.100" onclick="selectQtyChip(this)">x10 $25.100</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Umai')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+      </div>
+    </div>
+
+    <!-- ROLLS VEGETARIANOS -->
+    <div class="menu-panel fade-in" id="tab-rolls-veg">
+      <div class="panel-header"><h2>Rolls Vegetarianos</h2><p>Opciones sin proteína animal, llenas de sabor.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name"><span class="vg-badge">VG</span>Vegetariano</span></div><p class="menu-item-desc">Palta, pepino, zanahoria (phila opcional).</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $11.500" onclick="selectQtyChip(this)">x5 $11.500</div><div class="qty-chip" data-label="x10 $20.300" onclick="selectQtyChip(this)">x10 $20.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Vegetariano')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name"><span class="vg-badge">VG</span>Cucumber</span></div><p class="menu-item-desc">Phila, remolacha, palta, coronado con pickle de pepino.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $11.500" onclick="selectQtyChip(this)">x5 $11.500</div><div class="qty-chip" data-label="x10 $20.300" onclick="selectQtyChip(this)">x10 $20.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Cucumber')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name"><span class="vg-badge">VG</span>Nasu</span></div><p class="menu-item-desc">Berenjena tempura, palta, hilo de zanahoria, aceite de oliva, verdeo y sésamo.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $11.500" onclick="selectQtyChip(this)">x5 $11.500</div><div class="qty-chip" data-label="x10 $20.300" onclick="selectQtyChip(this)">x10 $20.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Nasu')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name"><span class="vg-badge">VG</span>Nuevo Sol</span></div><p class="menu-item-desc">Tamago, phila, batatas fritas envuelto en lechuga y brotes del día.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $11.500" onclick="selectQtyChip(this)">x5 $11.500</div><div class="qty-chip" data-label="x10 $20.300" onclick="selectQtyChip(this)">x10 $20.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Nuevo Sol')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+      </div>
+    </div>
+
+    <!-- ROLLS TIBIOS -->
+    <div class="menu-panel fade-in" id="tab-rolls-tibios">
+      <div class="panel-header"><h2>Rolls Tibios</h2><p>Rebozados y crocantes por fuera, tiernos por dentro.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Milano</span></div><p class="menu-item-desc">Salmón fresco (Mississippi rebozado).</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.700" onclick="selectQtyChip(this)">x10 $25.700</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Tibio Milano')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Fried</span></div><p class="menu-item-desc">Langostinos, phila, rebozado.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.700" onclick="selectQtyChip(this)">x10 $25.700</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Tibio Fried')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Miroya</span></div><p class="menu-item-desc">Langostinos, salmón fresco, phila, masa tempura crocante por fuera y salsa de miel de maracuyá.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.700" onclick="selectQtyChip(this)">x10 $25.700</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Tibio Miroya')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Smoked</span></div><p class="menu-item-desc">Salmón ahumado, muzzarella.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.700" onclick="selectQtyChip(this)">x10 $25.700</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Tibio Smoked')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Hot</span></div><p class="menu-item-desc">Salmón cocido, phila, con masa tempura crocante por fuera.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.700" onclick="selectQtyChip(this)">x10 $25.700</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Tibio Hot')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Phila Hot</span></div><p class="menu-item-desc">Salmón fresco, phila, rebozado por fuera.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.700" onclick="selectQtyChip(this)">x10 $25.700</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Tibio Phila Hot')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Paris</span></div><p class="menu-item-desc">Kanikama, phila, tamago, rebozado.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.700" onclick="selectQtyChip(this)">x10 $25.700</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Tibio Paris')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Firenze</span></div><p class="menu-item-desc">Salmón cocido rebozado por fuera.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $13.400" onclick="selectQtyChip(this)">x5 $13.400</div><div class="qty-chip" data-label="x10 $25.700" onclick="selectQtyChip(this)">x10 $25.700</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Roll Tibio Firenze')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+      </div>
+    </div>
+
+    <!-- NIGUIRIS -->
+    <div class="menu-panel fade-in" id="tab-niguiris">
+      <div class="panel-header"><h2>Niguiris</h2><p>Bocado de arroz cubierto con lo mejor del mar.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Salmón fresco</span></div></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $15.000" onclick="selectQtyChip(this)">x5 $15.000</div><div class="qty-chip" data-label="x10 $27.000" onclick="selectQtyChip(this)">x10 $27.000</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Niguiri Salmón fresco')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Salmón ahumado</span></div></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $15.500" onclick="selectQtyChip(this)">x5 $15.500</div><div class="qty-chip" data-label="x10 $27.900" onclick="selectQtyChip(this)">x10 $27.900</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Niguiri Salmón ahumado')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Langostinos</span></div></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $15.000" onclick="selectQtyChip(this)">x5 $15.000</div><div class="qty-chip" data-label="x10 $27.000" onclick="selectQtyChip(this)">x10 $27.000</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Niguiri Langostinos')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Kanikama</span></div><p class="menu-item-desc">Kanikama, palta.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $15.000" onclick="selectQtyChip(this)">x5 $15.000</div><div class="qty-chip" data-label="x10 $27.000" onclick="selectQtyChip(this)">x10 $27.000</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Niguiri Kanikama')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Pulpo</span></div><p class="menu-item-desc">Pulpo, pepino.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $17.000" onclick="selectQtyChip(this)">x5 $17.000</div><div class="qty-chip" data-label="x10 $30.600" onclick="selectQtyChip(this)">x10 $30.600</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Niguiri Pulpo')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+      </div>
+    </div>
+
+    <!-- SASHIMIS -->
+    <div class="menu-panel fade-in" id="tab-sashimis">
+      <div class="panel-header"><h2>Sashimis</h2><p>Láminas de pescados y mariscos en su estado más puro.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Salmón fresco</span></div></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $18.500" onclick="selectQtyChip(this)">x5 $18.500</div><div class="qty-chip" data-label="x10 $33.300" onclick="selectQtyChip(this)">x10 $33.300</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Sashimi Salmón fresco')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Langostinos</span></div></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $17.500" onclick="selectQtyChip(this)">x5 $17.500</div><div class="qty-chip" data-label="x10 $31.500" onclick="selectQtyChip(this)">x10 $31.500</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Sashimi Langostinos')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Pulpo</span></div></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $19.000" onclick="selectQtyChip(this)">x5 $19.000</div><div class="qty-chip" data-label="x10 $34.200" onclick="selectQtyChip(this)">x10 $34.200</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Sashimi Pulpo')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+      </div>
+    </div>
+
+    <!-- TEMAKIS -->
+    <div class="menu-panel fade-in" id="tab-temakis">
+      <div class="panel-header"><h2>Temakis</h2><p>Conitos de alga rellenos, riquísimos para compartir.</p></div>
+      <div class="menu-note">Todos incluyen phila y palta.</div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Salmón fresco</span></div></div><div class="qty-chips"><div class="qty-chip" data-label="x1 $17.600" onclick="selectQtyChip(this)">x1 $17.600</div><div class="qty-chip" data-label="x2 $31.600" onclick="selectQtyChip(this)">x2 $31.600</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Temaki Salmón fresco')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Langostinos</span></div></div><div class="qty-chips"><div class="qty-chip" data-label="x1 $17.600" onclick="selectQtyChip(this)">x1 $17.600</div><div class="qty-chip" data-label="x2 $31.600" onclick="selectQtyChip(this)">x2 $31.600</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Temaki Langostinos')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Ahumado</span></div></div><div class="qty-chips"><div class="qty-chip" data-label="x1 $18.500" onclick="selectQtyChip(this)">x1 $18.500</div><div class="qty-chip" data-label="x2 $33.400" onclick="selectQtyChip(this)">x2 $33.400</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Temaki Ahumado')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Kanikama y Tamago</span></div></div><div class="qty-chips"><div class="qty-chip" data-label="x1 $14.300" onclick="selectQtyChip(this)">x1 $14.300</div><div class="qty-chip" data-label="x2 $25.700" onclick="selectQtyChip(this)">x2 $25.700</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Temaki Kanikama y Tamago')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name"><span class="vg-badge">VG</span>Vegetariano</span></div><p class="menu-item-desc">Zanahoria, berenjena tempura, palta, phila.</p></div><div class="qty-chips"><div class="qty-chip" data-label="x1 $14.300" onclick="selectQtyChip(this)">x1 $14.300</div><div class="qty-chip" data-label="x2 $25.700" onclick="selectQtyChip(this)">x2 $25.700</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Temaki Vegetariano')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+      </div>
+    </div>
+
+    <!-- GEISHAS -->
+    <div class="menu-panel fade-in" id="tab-geishas">
+      <div class="panel-header"><h2>Geishas</h2><p>Bocaditos rellenos sin arroz, intensos y delicados.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Salmón fresco, phila, palta</span></div></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $15.000" onclick="selectQtyChip(this)">x5 $15.000</div><div class="qty-chip" data-label="x10 $27.000" onclick="selectQtyChip(this)">x10 $27.000</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Geisha Salmón fresco, phila, palta')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Salmón ahumado, phila, palta</span></div></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $17.000" onclick="selectQtyChip(this)">x5 $17.000</div><div class="qty-chip" data-label="x10 $30.600" onclick="selectQtyChip(this)">x10 $30.600</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Geisha Salmón ahumado, phila, palta')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Salmón, camarón, phila, palta</span></div></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $17.500" onclick="selectQtyChip(this)">x5 $17.500</div><div class="qty-chip" data-label="x10 $31.500" onclick="selectQtyChip(this)">x10 $31.500</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Geisha Salmón, camarón, phila, palta')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Salmón picante, tamago, phila</span></div></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $17.500" onclick="selectQtyChip(this)">x5 $17.500</div><div class="qty-chip" data-label="x10 $31.500" onclick="selectQtyChip(this)">x10 $31.500</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Geisha Salmón picante, tamago, phila')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Salmón, phila, mango y batatas fritas</span></div></div><div class="qty-chips"><div class="qty-chip" data-label="x5 $17.500" onclick="selectQtyChip(this)">x5 $17.500</div><div class="qty-chip" data-label="x10 $31.500" onclick="selectQtyChip(this)">x10 $31.500</div></div><button class="add-to-cart-btn" onclick="addQtyItem(this, 'Geisha Salmón, phila, mango y batatas fritas')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+      </div>
+    </div>
+
+    <!-- PLATOS CALIENTES -->
+    <div class="menu-panel fade-in" id="tab-calientes">
+      <div class="panel-header"><h2>Platos Calientes</h2><p>Yakimeshi: arroz salteado con huevo, cebolla de verdeo y zanahoria.</p></div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Yakimeshi Básico</span><span class="menu-item-price">$20.700</span></div></div><button class="add-to-cart-btn" onclick="addSimpleItem(this, 'Yakimeshi Básico', '$20.700')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Yakimeshi con Pollo</span><span class="menu-item-price">$24.700</span></div></div><button class="add-to-cart-btn" onclick="addSimpleItem(this, 'Yakimeshi con Pollo', '$24.700')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Yakimeshi con Cerdo</span><span class="menu-item-price">$26.200</span></div></div><button class="add-to-cart-btn" onclick="addSimpleItem(this, 'Yakimeshi con Cerdo', '$26.200')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Yakimeshi con Carne</span><span class="menu-item-price">$28.000</span></div></div><button class="add-to-cart-btn" onclick="addSimpleItem(this, 'Yakimeshi con Carne', '$28.000')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Yakimeshi Sanmai</span><span class="menu-item-price">$26.600</span></div></div><button class="add-to-cart-btn" onclick="addSimpleItem(this, 'Yakimeshi Sanmai', '$26.600')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+        <div class="menu-item"><div class="menu-item-top"><div class="menu-item-header"><span class="menu-item-name">Brochettes</span><span class="menu-item-price">$12.000</span></div><p class="menu-item-desc">2 palillos de pollo, carne, cerdo, verduras agridulces con arroz blanco al vapor y sésamo.</p></div><button class="add-to-cart-btn" onclick="addSimpleItem(this, 'Brochettes', '$12.000')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido</button></div>
+      </div>
+    </div>
+
+    <!-- SALSAS & EXTRAS -->
+    <div class="menu-panel fade-in" id="tab-salsas">
+      <div class="panel-header"><h2>Salsas &amp; Extras</h2><p>El toque final que hace la diferencia. Hacé click para seleccionar y luego agregar.</p></div>
+      <div class="salsas-box">
+        <h3>Salsas</h3>
+        <div class="salsas-row" id="salsas-list">
+          <div class="salsa-chip" onclick="toggleSalsa(this)" data-name="Salsa Wacamole" data-price="$3.500">Wacamole <span>$3.500</span></div>
+          <div class="salsa-chip" onclick="toggleSalsa(this)" data-name="Salsa Tamarindo" data-price="$2.000">Tamarindo <span>$2.000</span></div>
+          <div class="salsa-chip" onclick="toggleSalsa(this)" data-name="Salsa Buenos Aires" data-price="$2.000">Buenos Aires <span>$2.000</span></div>
+          <div class="salsa-chip" onclick="toggleSalsa(this)" data-name="Salsa Teriyaki" data-price="$2.000">Teriyaki <span>$2.000</span></div>
+          <div class="salsa-chip" onclick="toggleSalsa(this)" data-name="Salsa Miel y mostaza" data-price="$3.500">Miel y mostaza <span>$3.500</span></div>
+          <div class="salsa-chip" onclick="toggleSalsa(this)" data-name="Salsa Ostras" data-price="$3.500">Ostras <span>$3.500</span></div>
+        </div>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:28px;">Buenos Aires: soja, miel y sésamo.</p>
+        <h4>Extras</h4>
+        <div class="salsas-row" id="extras-list">
+          <div class="salsa-chip" onclick="toggleSalsa(this)" data-name="Blíster de soja" data-price="$1.000">Blíster de soja <span>$1.000</span></div>
+          <div class="salsa-chip" onclick="toggleSalsa(this)" data-name="Jengibre agridulce" data-price="$1.500">Jengibre agridulce <span>$1.500</span></div>
+          <div class="salsa-chip" onclick="toggleSalsa(this)" data-name="Wasabi" data-price="$1.500">Wasabi <span>$1.500</span></div>
+        </div>
+        <button class="salsas-add-btn" onclick="addSelectedSalsas()">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Agregar seleccionados al pedido
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA PEDIDO -->
+<div class="cta-pedido">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <h2>¿Listo para pedir?</h2>
+        <p>Armá tu pedido desde el menú y envialo por WhatsApp.</p>
+      </div>
+      <div class="cta-actions">
+        <button class="btn-white" onclick="toggleCart()">Ver mi pedido</button>
+        <a href="https://wa.me/5491150423370" target="_blank" class="btn-dark-outline">+54 9 11 5042-3370</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo"><img src="sushikatsu_img/logocuadrado1.webp" alt="Sushi Katsu" /></div>
+      <p class="footer-copy">© 2025 Sushi Katsu. Todos los derechos reservados. <span style="color:var(--muted); font-size:12px;">Desde 2008.</span></p>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/sushikatsu.ok/" target="_blank">Instagram</a>
+        <a href="https://www.facebook.com/KatsuDonTorcuato/" target="_blank">Facebook</a>
+        <a href="https://wa.me/5491150423370" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- PROMO POPUP MODAL -->
+<div class="promo-modal-overlay" id="promoModal">
+  <div class="promo-modal-box">
+    <div class="promo-modal-header">
+      <h2>🎉 Promociones del día</h2>
+      <p>Descuentos exclusivos abonando en <strong>efectivo</strong></p>
+      <button class="promo-modal-close" onclick="closePromoModal()">×</button>
+    </div>
+    <div class="promo-modal-body">
+
+      <!-- TURNO MEDIODÍA -->
+      <div class="promo-turno">
+        <div class="promo-turno-title">
+          <div class="promo-turno-icon mediodia">☀️</div>
+          <div>
+            <div class="promo-turno-label">Turno Mediodía</div>
+            <div class="promo-turno-hours">11:00 hs – 15:00 hs</div>
+          </div>
+        </div>
+        <div class="promo-list">
+          <div class="promo-row">
+            <div class="promo-row-left">
+              <span class="promo-row-type">Salón o Take Away</span>
+              <span class="promo-row-days">Lunes a Viernes</span>
+            </div>
+            <span class="promo-row-pct">15% OFF</span>
+          </div>
+          <div class="promo-row">
+            <div class="promo-row-left">
+              <span class="promo-row-type">Salón o Take Away</span>
+              <span class="promo-row-days">Sábados y Domingos</span>
+            </div>
+            <span class="promo-row-pct">10% OFF</span>
+          </div>
+        </div>
+        <div class="promo-cash-note">
+          💵 Solo válido abonando en <strong>efectivo</strong>
+        </div>
+      </div>
+
+      <hr class="promo-divider">
+
+      <!-- TURNO NOCHE -->
+      <div class="promo-turno">
+        <div class="promo-turno-title">
+          <div class="promo-turno-icon noche">🌙</div>
+          <div>
+            <div class="promo-turno-label">Turno Noche</div>
+            <div class="promo-turno-hours">18:00 hs – 01:00 hs</div>
+          </div>
+        </div>
+        <div class="promo-list">
+          <div class="promo-row">
+            <div class="promo-row-left">
+              <span class="promo-row-type">Take Away</span>
+              <span class="promo-row-days">Todos los días</span>
+            </div>
+            <span class="promo-row-pct">20% OFF</span>
+          </div>
+          <div class="promo-row">
+            <div class="promo-row-left">
+              <span class="promo-row-type">Delivery</span>
+              <span class="promo-row-days">Todos los días</span>
+            </div>
+            <span class="promo-row-pct">15% OFF</span>
+          </div>
+          <div class="promo-row">
+            <div class="promo-row-left">
+              <span class="promo-row-type">Salón</span>
+              <span class="promo-row-days">Todos los días</span>
+            </div>
+            <span class="promo-row-pct">10% OFF</span>
+          </div>
+        </div>
+        <div class="promo-cash-note">
+          💵 Solo válido abonando en <strong>efectivo</strong>
+        </div>
+      </div>
+
+      <button class="promo-modal-cta" onclick="closePromoModal()">¡Entendido, quiero aprovechar! →</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <div>
+      <h3>Tu pedido</h3>
+      <div class="cart-header-sub" id="cartHeaderSub">0 ítems agregados</div>
+    </div>
+    <button class="cart-close-btn" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItemsList">
+    <div class="cart-empty" id="cartEmpty">
+      <div class="cart-empty-icon">🍱</div>
+      <p>Tu pedido está vacío.<br>Agregá productos del menú.</p>
+    </div>
+  </div>
+  <div id="cartItemsScrollHint" style="display:none; text-align:center; padding:5px 18px; font-size:10px; color:rgba(255,255,255,0.5); letter-spacing:0.1em; text-transform:uppercase; background:#0d0d0d; flex-shrink:0;">
+    ↕ deslizá para ver todos los ítems
+  </div>
+  <div id="cartControlsZone">
+  <div class="cart-total-row" id="cartTotalRow" style="display:none; padding:16px 28px; border-top:1px solid var(--border); background:#0d0d0d;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted);">Subtotal</span>
+      <span id="cartTotalDisplay" style="font-family:var(--font-display); font-size:1.4rem; font-weight:700; color:var(--gold);"></span>
+    </div>
+    <p style="font-size:11px; color:var(--muted); margin-top:4px; opacity:0.7;">* El precio final puede variar según las opciones elegidas</p>
+  </div>
+
+  <!-- DELIVERY TYPE SELECTOR -->
+  <div class="cart-delivery-row" id="cartDeliveryRow" style="display:none;">
+    <div class="cart-delivery-label">Modalidad del pedido <span style="color:var(--red);font-size:10px;letter-spacing:0.08em;"> * obligatorio</span></div>
+    <div class="delivery-methods">
+      <button class="delivery-btn" onclick="selectDelivery(this, 'takeaway')">🥡 Take Away</button>
+      <button class="delivery-btn" onclick="selectDelivery(this, 'delivery')">🛵 Delivery</button>
+    </div>
+    <div class="payment-card-disabled-notice" id="deliveryFeeNotice" style="display:none;">
+      🛵 El costo del envío no está incluido: se confirma por WhatsApp según tu dirección.
+    </div>
+  </div>
+
+  <!-- PAYMENT METHOD SELECTOR -->
+  <div class="cart-payment-row" id="cartPaymentRow" style="display:none;">
+    <div class="cart-payment-label">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      Método de pago
+    </div>
+    <div class="payment-methods">
+      <button class="payment-btn" onclick="selectPayment(this, 'efectivo')">💵 Efectivo</button>
+      <button class="payment-btn" onclick="selectPayment(this, 'transferencia')"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M12 2v20M2 12h20"/><path d="M17 7H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Transferencia</button>
+      <button class="payment-btn" id="payBtnTarjeta" onclick="selectPayment(this, 'tarjeta')">💳 Tarjeta</button>
+    </div>
+    <div class="payment-card-notice" id="paymentCardNotice" style="display:none;">
+      ⚠ El pago con tarjeta se realiza en el local al momento de retirar tu pedido.
+    </div>
+    <div class="payment-card-disabled-notice" id="paymentCardDisabledNotice" style="display:none;">
+      Para pedidos con delivery, el pago con tarjeta no está disponible. Elegí efectivo o transferencia.
+    </div>
+  </div>
+
+  <!-- SUGERENCIAS COMPLEMENTOS -->
+  <div id="cartSuggestionsRow" style="display:none; padding:14px 28px; background:#0d0d0d; border-top:1px solid var(--border);">
+    <div style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; display:flex; align-items:center; gap:6px;">
+      <span>✦</span> ¿Querés sumar algo a tu pedido?
+    </div>
+    <div style="font-size:13px; color:var(--muted); margin-bottom:12px; line-height:1.5;">
+      Tenemos disponibles para acompañar tu pedido:
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;" id="suggestChips">
+      <button class="suggest-chip" onclick="addSuggestion(this,'Wasabi extra','$0')">🟢 Wasabi</button>
+      <button class="suggest-chip" onclick="addSuggestion(this,'Jengibre extra','$0')">🟠 Jengibre</button>
+      <button class="suggest-chip" onclick="addSuggestion(this,'Soja extra','$0')">🟤 Soja extra</button>
+      <button class="suggest-chip" onclick="addSuggestion(this,'Palitos extra','$0')">🥢 Palitos extra</button>
+      <button class="suggest-chip" onclick="addSuggestion(this,'Salsa teriyaki','$0')">🫙 Teriyaki</button>
+      <button class="suggest-chip" onclick="addSuggestion(this,'Salsa ponzu','$0')">🫙 Ponzu</button>
+    </div>
+    <div style="font-size:11px; color:rgba(255,255,255,0.6); font-style:italic; line-height:1.5;">
+      💡 Incluimos 1 palito y 1 soja cada 15 piezas. Podés agregar extras si lo deseás.
+    </div>
+  </div>
+
+  <!-- DISCOUNT ROW -->
+  <div class="cart-discount-row" id="cartDiscountRow">
+    <div class="cart-discount-inner">
+      <span class="cart-discount-label" id="cartDiscountLabel">Descuento aplicado</span>
+      <span class="cart-discount-amount" id="cartDiscountAmount">-$0</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+      <span class="cart-discount-info" id="cartDiscountInfo"></span>
+      <span id="cartTotalLabel" style="font-size:12px; color:var(--muted);">Total con descuento:</span>
+    </div>
+    <div style="display:flex; justify-content:flex-end; margin-top:2px;">
+      <span id="cartTotalFinal" style="font-family:var(--font-display); font-size:1.2rem; font-weight:700; color:#4cbe7a;"></span>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-note-row">
+      <div class="cart-note-label">Aclaraciones / Observaciones</div>
+      <textarea class="cart-note-input" id="cartNote" placeholder="Ej: sin jengibre, extra wasabi, dirección de delivery..."></textarea>
+    </div>
+    <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); padding:10px 14px; margin-bottom:12px; font-size:11px; color:rgba(255,255,255,0.7); line-height:1.6;">
+      🥢 Incluimos <strong>1 palito y 1 soja</strong> cada 15 piezas de tu pedido.
+    </div>
+    <button class="cart-checkout-btn" id="checkoutBtn" onclick="openBranchModal()" disabled>
+      <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Realizar pedido por WhatsApp
+    </button>
+    <div id="checkoutHint" style="display:none; margin-top:10px; font-size:12px; color:rgba(30,115,190,0.85); text-align:center; line-height:1.5; padding:0 4px;"></div>
+  </div>
+  </div><!-- /cartControlsZone -->
+</div>
+
+<!-- BRANCH MODAL -->
+<div class="modal-overlay" id="branchModal">
+  <div class="modal-box">
+    <div class="modal-eyebrow">Último paso</div>
+    <h3>Completá tu pedido</h3>
+    <p>Elegí el local y completá tus datos para enviar el pedido por WhatsApp.</p>
+
+    <!-- CUSTOMER INFO -->
+    <div class="customer-info-section">
+      <div class="customer-info-title">Tus datos</div>
+      <div class="customer-field">
+        <label for="customerName">Nombre y Apellido *</label>
+        <input type="text" id="customerName" placeholder="Ej: Juan García" />
+      </div>
+      <div class="customer-field">
+        <label for="customerPhone">Teléfono *</label>
+        <input type="tel" id="customerPhone" placeholder="Ej: 11 1234-5678" />
+      </div>
+      <div class="customer-field" id="customerAddressField">
+        <label for="customerAddress">Dirección <span id="customerAddressRequired" style="color:var(--red);font-size:10px;letter-spacing:0.08em;"></span></label>
+        <input type="text" id="customerAddress" placeholder="Ej: Av. Libertador 1234, Don Torcuato" />
+      </div>
+    </div>
+
+    <hr class="modal-section-divider">
+
+    <div style="font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; display:flex; align-items:center; gap:8px;"><span style="display:block; width:20px; height:1px; background:var(--gold);"></span>Sucursal</div>
+    <div class="branch-options">
+      <button class="branch-option" onclick="selectBranch(this, 'don-torcuato')">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <div class="branch-option-name">Don Torcuato</div>
+            <div class="branch-option-addr">Av. Libertador, Don Torcuato, Tigre</div>
+          </div>
+          <div class="branch-option-check">✓</div>
+        </div>
+      </button>
+      <button class="branch-option" onclick="selectBranch(this, 'san-miguel')">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <div class="branch-option-name">San Miguel</div>
+            <div class="branch-option-addr">San Miguel, Buenos Aires</div>
+          </div>
+          <div class="branch-option-check">✓</div>
+        </div>
+      </button>
+    </div>
+    <button class="modal-confirm-btn" id="modalConfirmBtn" onclick="sendWhatsApp()" disabled>
+      <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Abrir WhatsApp con mi pedido
+    </button>
+    <button class="modal-cancel" onclick="closeBranchModal()">Cancelar</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── CART STATE ──
+  let cart = [];
+  let selectedBranch = null;
+  let selectedPayment = null;  // 'efectivo' | 'transferencia' | 'tarjeta'
+  let selectedDelivery = null; // 'local' | 'takeaway' | 'delivery'
+
+  // WhatsApp numbers per branch
+  const BRANCH_PHONES = {
+    'don-torcuato': '5491150423370',
+    'san-miguel': '5491135690116'
+  };
+
+  // ── PROMO POPUP ──
+  function getPromoInfo() {
+    const now = new Date();
+    const hour = now.getHours();
+    const min = now.getMinutes();
+    const timeInMins = hour * 60 + min;
+    const day = now.getDay(); // 0=Sun, 1=Mon...6=Sat
+    const isWeekend = day === 0 || day === 6;
+
+    // Mediodía: 11:00–15:00
+    const isMediodia = timeInMins >= 660 && timeInMins < 900;
+    // Noche: 18:00–01:00 (next day)
+    const isNoche = timeInMins >= 1080 || timeInMins < 60;
+
+    return { isMediodia, isNoche, isWeekend, timeInMins };
+  }
+
+  function getDiscount(paymentMethod, deliveryType) {
+    const { isMediodia, isNoche, isWeekend } = getPromoInfo();
+    if (paymentMethod !== 'efectivo') return { pct: 0, label: '', info: '' };
+
+    if (isMediodia) {
+      if (deliveryType === 'local' || deliveryType === 'takeaway') {
+        const pct = isWeekend ? 10 : 15;
+        const days = isWeekend ? 'Sáb/Dom' : 'Lun–Vie';
+        return { pct, label: `${pct}% OFF Mediodía (${days})`, info: 'Descuento turno mediodía – efectivo' };
+      }
+    }
+    if (isNoche) {
+      if (deliveryType === 'takeaway') return { pct: 20, label: '20% OFF Noche – Take Away', info: 'Descuento turno noche – efectivo' };
+      if (deliveryType === 'delivery') return { pct: 15, label: '15% OFF Noche – Delivery', info: 'Descuento turno noche – efectivo' };
+      if (deliveryType === 'local') return { pct: 10, label: '10% OFF Noche – Salón', info: 'Descuento turno noche – efectivo' };
+    }
+    return { pct: 0, label: '', info: '' };
+  }
+
+  function openPromoModal() {
+    document.getElementById('promoModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePromoModal() {
+    document.getElementById('promoModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── CART OPEN/CLOSE ──
+  function toggleCart() {
+    const d = document.getElementById('cartDrawer');
+    const o = document.getElementById('cartOverlay');
+    if (d.classList.contains('open')) {
+      closeCart();
+    } else {
+      d.classList.add('open');
+      o.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+  function closeCart() {
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── PAYMENT & DELIVERY SELECTION ──
+  function selectPayment(btn, method) {
+    if (btn.disabled) return;
+    document.querySelectorAll('.payment-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedPayment = method;
+    updatePaymentNotice();
+    updateCartUI();
+  }
+
+  function selectDelivery(btn, type) {
+    document.querySelectorAll('.delivery-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedDelivery = type;
+    applyPaymentRestrictions();
+    updateCartUI();
+  }
+
+  // Tarjeta solo disponible para retiro en el local (takeaway). Delivery: efectivo o transferencia.
+  function applyPaymentRestrictions() {
+    const tarjetaBtn = document.getElementById('payBtnTarjeta');
+    const disabledNotice = document.getElementById('paymentCardDisabledNotice');
+    const feeNotice = document.getElementById('deliveryFeeNotice');
+    if (selectedDelivery === 'delivery') {
+      tarjetaBtn.disabled = true;
+      if (selectedPayment === 'tarjeta') {
+        selectedPayment = null;
+        tarjetaBtn.classList.remove('selected');
+      }
+      disabledNotice.style.display = 'block';
+      feeNotice.style.display = 'block';
+    } else {
+      tarjetaBtn.disabled = false;
+      disabledNotice.style.display = 'none';
+      feeNotice.style.display = 'none';
+    }
+    updatePaymentNotice();
+    toggleAddressField();
+  }
+
+  // Aviso: pago con tarjeta se abona al retirar en el local
+  function updatePaymentNotice() {
+    const notice = document.getElementById('paymentCardNotice');
+    if (selectedPayment === 'tarjeta' && selectedDelivery === 'takeaway') {
+      notice.style.display = 'block';
+    } else {
+      notice.style.display = 'none';
+    }
+  }
+
+  // Campo Dirección: solo visible/obligatorio si la modalidad es delivery
+  function toggleAddressField() {
+    const field = document.getElementById('customerAddressField');
+    const reqTag = document.getElementById('customerAddressRequired');
+    const input = document.getElementById('customerAddress');
+    if (selectedDelivery === 'delivery') {
+      field.style.display = 'block';
+      reqTag.textContent = '*';
+    } else {
+      field.style.display = 'none';
+      reqTag.textContent = '';
+      input.classList.remove('error');
+    }
+  }
+
+  function updateCheckoutHint() {
+    const hint = document.getElementById('checkoutHint');
+    if (!hint) return;
+    const missing = [];
+    if (!selectedPayment) missing.push('método de pago');
+    if (!selectedDelivery) missing.push('modalidad del pedido');
+    if (missing.length > 0) {
+      hint.textContent = '⚠ Elegí ' + missing.join(' y ') + ' para continuar';
+      hint.style.display = 'block';
+    } else {
+      hint.style.display = 'none';
+    }
+  }
+
+  // ── QUANTITY CHIP SELECTION (items simples con x5/x10) ──
+  function selectQtyChip(chip) {
+    const row = chip.closest('.qty-chips');
+    const isAlreadySelected = chip.classList.contains('selected');
+    row.querySelectorAll('.qty-chip').forEach(c => c.classList.remove('selected'));
+    if (!isAlreadySelected) chip.classList.add('selected');
+  }
+
+  function addQtyItem(btn, name) {
+    const item = btn.closest('.menu-item');
+    const selected = item.querySelector('.qty-chip.selected');
+    if (!selected) {
+      showToast('⚠ Seleccioná la cantidad primero');
+      return;
+    }
+    const label = selected.dataset.label;
+    const existing = cart.find(i => i.name === name && i.variant === label);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ id: Date.now(), name, variant: label, qty: 1 });
+    }
+    selected.classList.remove('selected');
+    updateCartUI();
+    showToast('✦ ' + name + ' (' + label + ') agregado');
+    btn.classList.add('added');
+    btn.innerHTML = '<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Agregado';
+    setTimeout(() => {
+      btn.classList.remove('added');
+      btn.innerHTML = '<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido';
+    }, 1800);
+  }
+
+  // ── ADD SIMPLE ITEM ──
+  function addSimpleItem(btn, name, price) {
+    const existing = cart.find(i => i.name === name && i.variant === price);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ id: Date.now(), name, variant: price, qty: 1 });
+    }
+    updateCartUI();
+    showToast('✦ ' + name + ' agregado al pedido');
+    btn.classList.add('added');
+    btn.innerHTML = '<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Agregado';
+    setTimeout(() => {
+      btn.classList.remove('added');
+      btn.innerHTML = '<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido';
+    }, 1800);
+  }
+
+  // ── COMBO SIZE SELECTION ──
+  function selectComboSize(chip) {
+    const container = chip.closest('.combo-prices');
+    const isAlreadySelected = chip.classList.contains('selected');
+    container.querySelectorAll('.price-chip').forEach(c => c.classList.remove('selected'));
+    if (!isAlreadySelected) chip.classList.add('selected');
+  }
+
+  function addComboToCart(btn, comboName) {
+    const container = btn.closest('.combo-item');
+    const selected = container.querySelector('.price-chip.selected');
+    if (!selected) {
+      showToast('⚠ Seleccioná la cantidad de piezas primero');
+      return;
+    }
+    const label = selected.textContent.trim();
+    const fullName = 'Combinado ' + comboName;
+    const existing = cart.find(i => i.name === fullName && i.variant === label);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ id: Date.now(), name: fullName, variant: label, qty: 1 });
+    }
+    selected.classList.remove('selected');
+    updateCartUI();
+    showToast('✦ Combinado ' + comboName + ' (' + label + ') agregado');
+    btn.classList.add('added');
+    btn.innerHTML = '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Agregado';
+    setTimeout(() => {
+      btn.classList.remove('added');
+      btn.innerHTML = '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Agregar al pedido';
+    }, 1800);
+  }
+
+  // ── SALSAS TOGGLE ──
+  function toggleSalsa(chip) {
+    chip.classList.toggle('selected');
+  }
+
+  function addSelectedSalsas() {
+    const selected = document.querySelectorAll('#salsas-list .salsa-chip.selected, #extras-list .salsa-chip.selected');
+    if (selected.length === 0) {
+      showToast('⚠ Seleccioná al menos una salsa o extra');
+      return;
+    }
+    selected.forEach(chip => {
+      const name = chip.dataset.name;
+      const price = chip.dataset.price;
+      const existing = cart.find(i => i.name === name);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ id: Date.now(), name, variant: price, qty: 1 });
+      }
+      chip.classList.remove('selected');
+    });
+    updateCartUI();
+    showToast('✦ Salsas y extras agregados al pedido');
+  }
+
+  // ── UPDATE CART UI ──
+  function updateCartUI() {
+    const total = cart.reduce((s, i) => s + i.qty, 0);
+    const countEl = document.getElementById('cartCount');
+    const checkBtn = document.getElementById('checkoutBtn');
+    const sub = document.getElementById('cartHeaderSub');
+
+    // Calculate subtotal
+    let totalPrice = 0;
+    cart.forEach(item => {
+      const match = item.variant.replace(/\./g, '').match(/\$(\d+)/);
+      if (match) totalPrice += parseInt(match[1]) * item.qty;
+    });
+    const formattedPrice = '$' + totalPrice.toLocaleString('es-AR');
+
+    if (total > 0) {
+      countEl.style.display = 'flex';
+      countEl.textContent = total;
+      countEl.classList.add('bump');
+      setTimeout(() => countEl.classList.remove('bump'), 300);
+      // Habilitar botón solo si hay ítems + pago + modalidad elegidos
+      const allReady = total > 0 && selectedPayment && selectedDelivery;
+      checkBtn.disabled = !allReady;
+      updateCheckoutHint();
+      sub.textContent = total + ' ítem' + (total !== 1 ? 's' : '') + ' agregado' + (total !== 1 ? 's' : '');
+      document.getElementById('cartTotalRow').style.display = 'block';
+      document.getElementById('cartTotalDisplay').textContent = formattedPrice;
+      document.getElementById('cartPaymentRow').style.display = 'block';
+      document.getElementById('cartDeliveryRow').style.display = 'block';
+      document.getElementById('cartSuggestionsRow').style.display = 'block';
+      // Show scroll hint on mobile when 2+ items
+      const hint = document.getElementById('cartItemsScrollHint');
+      if (hint) hint.style.display = (window.innerWidth <= 768 && total >= 2) ? 'block' : 'none';
+    } else {
+      countEl.style.display = 'none';
+      checkBtn.disabled = true;
+      sub.textContent = '0 ítems agregados';
+      updateCheckoutHint();
+      document.getElementById('cartTotalRow').style.display = 'none';
+      document.getElementById('cartPaymentRow').style.display = 'none';
+      document.getElementById('cartDeliveryRow').style.display = 'none';
+      document.getElementById('cartSuggestionsRow').style.display = 'none';
+      document.getElementById('cartDiscountRow').classList.remove('visible');
+      const hint = document.getElementById('cartItemsScrollHint');
+      if (hint) hint.style.display = 'none';
+    }
+
+    // Calculate and show discount
+    if (total > 0 && selectedPayment && selectedDelivery) {
+      const disc = getDiscount(selectedPayment, selectedDelivery);
+      const discRow = document.getElementById('cartDiscountRow');
+      if (disc.pct > 0) {
+        const discAmt = Math.round(totalPrice * disc.pct / 100);
+        const finalAmt = totalPrice - discAmt;
+        document.getElementById('cartDiscountLabel').textContent = disc.label;
+        document.getElementById('cartDiscountLabel').style.color = '';
+        document.getElementById('cartDiscountAmount').textContent = '-$' + discAmt.toLocaleString('es-AR');
+        document.getElementById('cartDiscountInfo').textContent = disc.info;
+        document.getElementById('cartTotalLabel').textContent = 'Total con descuento:';
+        document.getElementById('cartTotalFinal').textContent = '$' + finalAmt.toLocaleString('es-AR');
+        document.getElementById('cartTotalFinal').style.color = '#4cbe7a';
+        discRow.classList.add('visible');
+        discRow.style.background = '';
+        discRow.style.borderTopColor = '';
+      } else {
+        discRow.classList.remove('visible');
+        if (selectedPayment !== 'efectivo') {
+          discRow.classList.add('visible');
+          document.getElementById('cartDiscountLabel').textContent = 'Sin descuento activo';
+          document.getElementById('cartDiscountLabel').style.color = 'var(--muted)';
+          document.getElementById('cartDiscountAmount').textContent = '';
+          document.getElementById('cartDiscountInfo').textContent = 'Los descuentos aplican solo en efectivo';
+          document.getElementById('cartTotalLabel').textContent = 'Total sin descuento:';
+          document.getElementById('cartTotalFinal').textContent = formattedPrice;
+          document.getElementById('cartTotalFinal').style.color = 'var(--gold)';
+          discRow.style.background = 'rgba(80,60,20,0.12)';
+          discRow.style.borderTopColor = 'rgba(255,255,255,0.15)';
+          // Fix label to say "sin descuento"
+          discRow.querySelector('[style*="Total con"]') && (discRow.querySelector('[style*="Total con"]').textContent = 'Total sin descuento:');
+        } else {
+          discRow.classList.remove('visible');
+          discRow.style.background = '';
+          discRow.style.borderTopColor = '';
+        }
+      }
+    } else if (total > 0) {
+      document.getElementById('cartDiscountRow').classList.remove('visible');
+    }
+
+    // Update mobile cart button
+    const mobileCount = document.getElementById('mobileCartCount');
+    const mobileTotal = document.getElementById('mobileCartTotal');
+    if (total > 0) {
+      mobileCount.style.display = 'flex';
+      mobileCount.textContent = total;
+      mobileTotal.style.display = 'inline';
+      mobileTotal.textContent = formattedPrice;
+    } else {
+      mobileCount.style.display = 'none';
+      mobileTotal.style.display = 'none';
+    }
+
+    renderCartItems();
+  }
+
+  function renderCartItems() {
+    const list = document.getElementById('cartItemsList');
+    const empty = document.getElementById('cartEmpty');
+
+    if (cart.length === 0) {
+      empty.style.display = 'block';
+      Array.from(list.children).forEach(c => { if (c !== empty) c.remove(); });
+      return;
+    }
+
+    empty.style.display = 'none';
+    Array.from(list.children).forEach(c => { if (c !== empty) c.remove(); });
+
+    cart.forEach(item => {
+      const el = document.createElement('div');
+      el.className = 'cart-item';
+      el.dataset.id = item.id;
+      el.innerHTML = `
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-variant">${item.variant}</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+            <span class="qty-val">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+        <button class="cart-item-remove" onclick="removeItem(${item.id})" title="Eliminar">×</button>
+      `;
+      list.appendChild(el);
+    });
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(i => i.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) {
+      cart = cart.filter(i => i.id !== id);
+    }
+    updateCartUI();
+  }
+
+  function removeItem(id) {
+    cart = cart.filter(i => i.id !== id);
+    updateCartUI();
+  }
+
+  // ── SUGGESTIONS ──
+  function addSuggestion(btn, name, price) {
+    const existing = cart.find(i => i.name === name);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ id: Date.now(), name, variant: price === '$0' ? 'Extra (sin cargo)' : price, qty: 1 });
+    }
+    btn.classList.add('added');
+    const orig = btn.textContent;
+    btn.textContent = '✓ Agregado';
+    setTimeout(() => { btn.classList.remove('added'); btn.textContent = orig; }, 1800);
+    updateCartUI();
+    showToast('✦ ' + name + ' agregado al pedido');
+  }
+
+  // ── BRANCH MODAL ──
+  function openBranchModal() {
+    if (cart.length === 0) return;
+    selectedBranch = null;
+    document.getElementById('modalConfirmBtn').disabled = true;
+    document.querySelectorAll('.branch-option').forEach(o => o.classList.remove('selected'));
+    // Clear customer fields errors
+    ['customerName','customerPhone','customerAddress'].forEach(id => {
+      document.getElementById(id).classList.remove('error');
+    });
+    document.getElementById('branchModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    toggleAddressField();
+  }
+
+  function closeBranchModal() {
+    document.getElementById('branchModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function selectBranch(btn, branchId) {
+    document.querySelectorAll('.branch-option').forEach(o => o.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedBranch = branchId;
+    document.getElementById('modalConfirmBtn').disabled = false;
+  }
+
+  // ── BUILD & SEND WHATSAPP ──
+  function sendWhatsApp() {
+    if (!selectedBranch || cart.length === 0) return;
+
+    // Validate customer info
+    const nameVal = document.getElementById('customerName').value.trim();
+    const phoneVal = document.getElementById('customerPhone').value.trim();
+    const addrVal = document.getElementById('customerAddress').value.trim();
+
+    let valid = true;
+    if (!nameVal) {
+      document.getElementById('customerName').classList.add('error');
+      valid = false;
+    } else {
+      document.getElementById('customerName').classList.remove('error');
+    }
+    if (!phoneVal) {
+      document.getElementById('customerPhone').classList.add('error');
+      valid = false;
+    } else {
+      document.getElementById('customerPhone').classList.remove('error');
+    }
+
+    if (selectedDelivery === 'delivery' && !addrVal) {
+      document.getElementById('customerAddress').classList.add('error');
+      valid = false;
+    } else {
+      document.getElementById('customerAddress').classList.remove('error');
+    }
+
+    // Delivery obligatorio
+    if (!selectedDelivery) {
+      showToast('⚠ Seleccioná la modalidad del pedido (Take Away / Delivery)');
+      // Highlight delivery row
+      const delRow = document.getElementById('cartDeliveryRow');
+      delRow.style.outline = '2px solid var(--red)';
+      setTimeout(() => delRow.style.outline = '', 2500);
+      valid = false;
+    }
+
+    if (!valid) {
+      showToast('⚠ Completá los datos obligatorios');
+      return;
+    }
+
+    const branchName = selectedBranch === 'don-torcuato' ? 'Don Torcuato' : 'San Miguel';
+    const phone = BRANCH_PHONES[selectedBranch];
+    const note = document.getElementById('cartNote').value.trim();
+
+    // Calculate totals
+    let totalPrice = 0;
+    cart.forEach(item => {
+      const match = item.variant.replace(/\./g, '').match(/\$(\d+)/);
+      if (match) totalPrice += parseInt(match[1]) * item.qty;
+    });
+
+    const disc = getDiscount(selectedPayment || '', selectedDelivery || '');
+    const discAmt = disc.pct > 0 ? Math.round(totalPrice * disc.pct / 100) : 0;
+    const finalAmt = totalPrice - discAmt;
+
+    const paymentLabels = { efectivo: 'Efectivo', transferencia: 'Transferencia', tarjeta: 'Tarjeta' };
+    const deliveryLabels = { local: 'Salón', takeaway: 'Take Away', delivery: 'Delivery' };
+
+    let msg = '🍣 *PEDIDO SUSHI KATSU – ' + branchName.toUpperCase() + '*\n';
+    msg += '━━━━━━━━━━━━━━━━━━━━\n\n';
+
+    msg += '👤 *Datos del cliente:*\n';
+    msg += `   Nombre: ${nameVal}\n`;
+    msg += `   Teléfono: ${phoneVal}\n`;
+    if (addrVal) msg += `   Dirección: ${addrVal}\n`;
+    if (selectedDelivery) msg += `   Modalidad: ${deliveryLabels[selectedDelivery] || selectedDelivery}\n`;
+    if (selectedPayment) msg += `   Pago: ${paymentLabels[selectedPayment] || selectedPayment}\n`;
+    if (selectedPayment === 'tarjeta' && selectedDelivery === 'takeaway') {
+      msg += `   ⚠ Pago con tarjeta a realizar en el local al retirar\n`;
+    }
+    msg += '\n━━━━━━━━━━━━━━━━━━━━\n\n';
+
+    msg += '🛒 *Productos:*\n';
+    cart.forEach(item => {
+      msg += `▪ *${item.name}*\n`;
+      msg += `   ${item.variant}`;
+      if (item.qty > 1) msg += ` — cantidad: ${item.qty}`;
+      msg += '\n';
+    });
+
+    msg += '\n━━━━━━━━━━━━━━━━━━━━\n';
+    msg += `💰 *Subtotal:* $${totalPrice.toLocaleString('es-AR')}\n`;
+    if (disc.pct > 0) {
+      msg += `🎉 *Descuento (${disc.pct}%):* -$${discAmt.toLocaleString('es-AR')}\n`;
+      msg += `✅ *Total con descuento:* $${finalAmt.toLocaleString('es-AR')}\n`;
+    }
+
+    if (note) {
+      msg += '\n📝 *Aclaraciones:*\n' + note;
+    }
+
+    // Total de piezas para nota palitos/soja
+    let totalPiezas = 0;
+    cart.forEach(item => {
+      const m5 = item.variant.match(/x(\d+)/);
+      if (m5) totalPiezas += parseInt(m5[1]) * item.qty;
+    });
+    const palitos = Math.floor(totalPiezas / 15);
+    if (palitos > 0) {
+      msg += `\n\n🥢 *Utensilios incluidos:* ${palitos} palito${palitos > 1 ? 's' : ''} y ${palitos} soja${palitos > 1 ? 's' : ''} (1 cada 15 piezas)`;
+    }
+
+    msg += '\n\n_Pedido realizado desde sushikatsu.com_';
+
+    const encoded = encodeURIComponent(msg);
+    const url = `https://wa.me/${phone}?text=${encoded}`;
+    window.open(url, '_blank');
+
+    closeBranchModal();
+    closeCart();
+    showToast('✓ Pedido enviado a WhatsApp – ¡Gracias!');
+  }
+
+  // ── TOAST ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  // ── NAV scroll ──
+  function setTabsTop() {
+    const navH = document.getElementById('navbar').offsetHeight;
+    document.querySelector('.tabs-wrapper').style.top = navH + 'px';
+  }
+  setTabsTop();
+  window.addEventListener('resize', setTabsTop);
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    setTabsTop();
+  });
+
+  // ── Hamburger ──
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('mobileClose').addEventListener('click', closeMobile);
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── Tabs ──
+  function showTab(id, btn) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const panel = document.getElementById('tab-' + id);
+    panel.classList.add('active');
+    btn.classList.add('active');
+    setTimeout(() => panel.classList.add('visible'), 30);
+    // llevar al comienzo de la sección (panel = referencia no-sticky)
+    const navH = document.getElementById('navbar').offsetHeight;
+    const barH = document.querySelector('.tabs-wrapper').offsetHeight;
+    const y = panel.getBoundingClientRect().top + window.scrollY - navH - barH + 1;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+    btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }
+
+  // slide-hint: ocultar al llegar al final del strip
+  (function(){
+    const strip = document.querySelector('.menu-tabs');
+    const wrap = document.querySelector('.tabs-wrapper');
+    if (!strip || !wrap) return;
+    const upd = () => {
+      const atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
+      const noScroll = strip.scrollWidth <= strip.clientWidth + 4;
+      wrap.classList.toggle('at-end', atEnd || noScroll);
+    };
+    strip.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  })();
+
+  // ── Fade in observer ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── SHOW PROMO POPUP ON LOAD ──
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      openPromoModal();
+    }, 800);
+  });
+</script>
+</body>
+</html>
